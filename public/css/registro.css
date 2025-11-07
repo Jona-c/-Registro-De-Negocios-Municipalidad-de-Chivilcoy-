@@ -1,0 +1,87 @@
+/* General */
+body {
+    margin: 0;
+    background-image: url('../Imagenes/Fondo.png');
+    background-size: cover;
+    background-attachment: fixed;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+/*---------------------------HEADER---------------------------*/
+
+header .contenedor {
+    display: flex;
+    background-color: #098c42;
+}
+
+header .contenedor .logo {
+    margin: 8px;
+    margin-left: 50px;
+}
+
+header .contenedor .menu {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+header .contenedor .menu a {
+    padding-left: 10%;
+    padding-right: 10px;
+    text-decoration: none;
+    color: #ffffff99;
+    font-size: 16px;
+    align-items: center;
+}
+
+header .contenedor .menu a:hover {
+    cursor: pointer;
+    color: #ffff;
+}
+
+.cuerpo {
+    display: grid;
+    justify-content: center;
+    margin: 2% 25% 2% 25%;
+    background-color: rgba(255, 255, 255, 1);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.campos{
+    display: grid;
+    text-align: center;
+}
+
+input{
+    width: 100%;
+    height: 30px;
+}
+
+.enviar input{
+    width: 30%;
+    height: auto;
+    margin-top: 5%;
+    background-color: #28a745;
+    border: 5px solid #28a745;
+    color: #fff;
+    font-size: 16px;
+    width: 50%;
+    text-align: center;
+}
+
+.enviar input:hover{
+ 
+    background-color: #3ac95b;
+    border: 5px solid #3ac95b;
+    color: white;
+    cursor: pointer;
+}
+
+.bloque img {
+    width: 35%;
+    margin: 30px;
+}
+

@@ -1,0 +1,211 @@
+body{
+    margin: 0;
+    background-color: rgb(109, 129, 238);
+    background-image: url(../../public/Imagenes/Fondo.png);
+    background-size: cover;
+    background-attachment: fixed;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+/*---------------------------HEADER---------------------------*/
+
+header .contenedor{
+    display: flex;
+    background-color: #098c42;
+}
+
+header .contenedor .logo {
+    margin: 8px;
+    margin-left: 50px;
+}
+
+header .contenedor .menu{
+    display: flex;
+    /*background-image: linear-gradient(90deg, green, rgb(12, 58, 54));*/
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+header .contenedor .menu a{
+    padding-left: 10%;
+    padding-right: 10px;
+    text-decoration: none;
+    color: #ffffff99;
+    font-size: 16px;
+    align-items: center;
+}
+
+header .contenedor .menu a:hover{
+    cursor: pointer;
+    color: #ffff;
+}
+
+.cuerpo {
+    display: flex;
+    padding: 2% 1% 1% 1%;
+    margin: auto;
+    margin-top: 3%;
+    background-color: rgba(255, 255, 255, 0.8);
+    width: 50%;
+    justify-content: center;
+    text-align: center;
+    border-radius: 10px;
+    align-items: center;
+    margin-bottom: 3%;
+    box-shadow: 0px 0px 10px rgb(3, 59, 31);
+}
+
+.cuerpo a {
+    text-align: center;
+    display: block;
+}
+
+
+.cuerpo input{
+    display: inline-block;
+    width: 80%;
+    height: 30px;
+    justify-content: center;
+    margin: auto;
+}
+
+.bloque label {
+    font-size: 15px;
+    margin-bottom: 5px;
+    display: block;
+    text-align: left;
+    font-weight: 700;
+}
+
+.bloque input[type="file"],
+.bloque input[type="number"],
+.bloque input[type="text"] {
+    padding: 10px;
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 600px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+
+
+select{
+    display: inline-block;
+    width: 81%;
+    height: 35px;
+    justify-content: center;
+    margin: auto;
+}
+
+.tarjeta{
+    display: grid;
+
+    padding-left: 0px;
+    align-items: center;
+    align-content: center;
+    margin-bottom: 2%;
+}
+
+.contenedor{
+    display: flex;
+    align-items: center;
+}
+
+.contenedor-habilitacion{
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.fa-question-circle{
+    color: rgb(24, 127, 175);
+    font-size: 17px;
+    cursor: pointer;
+    padding-left: 10px;
+}
+
+.cartel{
+    display: flex;
+    /*background-color: #c2c2c2;*/
+    background-color: rgba(107, 103, 103, 0.3);
+    color: rgb(255, 255, 255);
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5); 
+    
+    border-radius: 10px;
+    text-align: center;             
+    justify-content: center;
+}
+
+
+
+.cartel.oculto{
+    display: none;
+    /*display: flex;*/
+}
+
+.contenedor-habilitacion input{
+    width: 16px;
+}
+
+.cont-radio{
+    display: flex;
+}
+
+.guardar_zonif{
+    background-color: #098c42;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.siguiente {
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    margin-top: 20px; 
+}
+
+.siguiente button {
+    background-color: #098c42;
+    color: white;
+    border-radius: 5px;
+    justify-self: start;
+    border: 1px solid #098c42;
+    padding: 3px 13px;
+    font-size: 16px;
+}
+
+.siguiente button:last-child{
+    justify-self: end;
+}
+
+button:hover{
+    cursor: pointer;
+}
+
+.dn {
+    display: none;
+}
+
+
+/*---------------------------FOOTER---------------------------*/
+
+footer{
+    padding: 20px;
+    top: 0;
+    background-color: #343a40;
+    color: white;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+}
+
+footer a{
+    color: #098c42;
+}
+

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../public/css/documentos.css"> 
+    <link rel="stylesheet" href="../public/css/header-footer-cerrar.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Documentos</title>
+</head>
+<body>
+    <header>
+        <div class="contenedor">
+            <a href="https://chivilcoy.gov.ar/">
+                <img class="logo" src="https://chivilcoy.gov.ar/wp-content/uploads/2023/02/logo-municipalidad-chivilcoy.png" alt="">
+            </a>
+            
+            <div class="menu">
+                <a href="/">Nuestro Chivilcoy</a>
+                <a href="/">Equipo de Gobierno▾</a>
+                <a href="https://chivilcoy.gov.ar/hcd/">Concejo Deliberante</a>
+                <a href="https://chivilcoy.gov.ar/transparencia/">Transparencia</a>
+                <a href="/">Accesos▾</a>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <div class="mi_icono">
+            <a href="/solicitudes" class="fa fa-long-arrow-left" aria-hidden="true"></a>
+        </div>
+        <div class="cerrarSesion"><a href="/logout">Cerrar Sesión</a></div>
+    </div>
+
+<div class="cuerpo paso">
+    <!-- TABLA ZONIFICACION -->
+    <% if (userz.completo == 1) { %><table class="bloque">
+        <thead>
+            <tr>
+                <th>Estado</th>
+                <th>Nombre Locador</th>
+                <th>DNI Locador</th>
+                <th>Dir. Locador</th>
+                <th>Tel. Locador</th>
+                <th>Nombre Locatario</th>
+                <th>DNI Locatario</th>
+                <th>CUIT Locatario</th>
+                <th>Dir. Locatario</th>
+                <th>Tel. Locatario</th>
+                <th>Dir. Inmueble</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+                <tr>
+                    
+                    <% if (userz.estado == 'aprobado') { %>
+                        <td style="color: #098c42;"><%- userz.estado %></td>
+                    <% } else { %>
+                        <td><%- userz.estado %></td>
+                    <% } %>
+                    
+                    <td><%- userz.nombre_apellido_locador %></td>
+                    <td><%- userz.dni_locador %></td>
+                    <td><%- userz.domicilio_locador %></td>
+                    <td><%- userz.telefono_locador %></td>
+                    <td><%- userz.nombre_apellido_locatario %></td>
+                    <td><%- userz.dni_locatario %></td>
+                    <td><%- userz.cuit_locatario %></td>
+                    <td><%- userz.domicilio_locatario %></td>
+                    <td><%- userz.telefono_locatario %></td>
+                    <td><%- userz.direccion_inmueble %></td>
+                </tr>
+            
+
+        </tbody>
+        <thead>
+            <tr>
+                <th>Datos Catastr.</th>
+                <th>CIRC</th>
+                <th>SEC</th>
+                <th>MZNA</th>
+                <th>Parcela</th>
+                <th>Rubro</th>
+                <th>Descripción</th>
+                <th>Copia DNI</th>
+                <th>Comprobante de Propiedad</th>
+                <th>Copia de Estatuto</th>
+                <th>Constancia AFIP</th>
+
+                <% if (userz.estado != 'aprobado') { %>
+                    <th>Opciones</th>
+                <% } %>
+            </tr>
+        </thead>
+        <tbody>
+            
+                <tr>
+                    <td><%- userz.datos_catastrales %></td>
+                    <td><%- userz.circ %></td>
+                    <td><%- userz.sec %></td>
+                    <td><%- userz.mzna %></td>
+                    <td><%- userz.parcela %></td>
+                    <td><%- userz.nombre_rubro %></td>
+                    <td><%- userz.descripcion %></td>
+
+                    <!-- Copia DNI (PDF) -->
+                    <td>
+                        <a href="/<%- userz.copiaDNI %>" target="_blank">Ver copia del DNI</a>
+                        
+                    </td>
+    
+                    <!-- Comprobante de propiedad (Imagen) -->
+                    <td>
+                        <a href="/<%- userz.comprobantePropiedad %>" target="_blank">Ver comprobante de propiedad</a>
+                    </td>
+    
+                    <!-- Copia de Estatuto (Imagen) -->
+                    <td>
+                        <a href="/<%- userz.copiaEstatuto %>" target="_blank">Ver copia de estatuto</a>
+                    </td>
+    
+                    <!-- Constancia AFIP (Imagen) -->
+                    <td>
+                        <a href="/<%- userz.constanciaAFIP %>" target="_blank">Ver constancia de AFIP</a>
+                    </td>
+
+
+                    <!-- Opciones -->
+                    <% if (userz.estado != 'aprobado') { %>
+                    <td class="aceptar-rechazar">
+                        <button data-id="zonificacion" onclick="aceptarSolicitud(this)"><i class="fa fa-check-square-o icono-verde" aria-hidden="true"></i></button>
+                        <button data-id="zonificacion" onclick="rechazarSolicitud(this, '<%= userz.id_solicitador %>')"><i class="fa fa-times-circle-o icono-rojo" aria-hidden="true"></i></button>
+                    <!--<button onclick="eliminarDocumentoSR(<%- userz.id %>)"><i class="fa fa-trash-o" aria-hidden="true"></i>-->
+                    </td>
+                    <% } %>
+                </tr>
+            
+
+        </tbody>
+    </table> <% } %>
+
+    <!-- TABLA SOLICITUDES -->
+    <% if (userd.completo == 1) { %><table class="bloque">
+        <thead>
+            <tr>
+                <th>Estado</th>
+                <th>Plano eléctrico</th>
+                <th>Plano de Gas</th>
+                <th>Plano Municipal</th>
+                <th>Plano de Evacuacion</th>
+                <th>Carga de Matafuego</th>
+                <th>Metros a Habilitar</th>
+                <th>Matafuego</th>
+                <th>Luz de Emergencia</th>
+                <th>Térmica y Disyuntor</th>
+
+                <% if (userd.estado != 'aprobado') { %>
+                    <th>Opciones</th>
+                <% } %>
+            </tr>
+        </thead>
+        <tbody>
+            
+                <tr>
+                    <% if (userd.estado == 'aprobado') { %>
+                        <td style="color: #098c42;"><%- userd.estado %></td>
+                    <% } else { %>
+                        <td><%- userd.estado %></td>
+                    <% } %>
+
+                    <td>
+                        <a href="/<%- userd.plano_electrico %>" target="_blank"> Ver plano eléctrico </a>
+                    </td>                    
+                    <td>
+                        <a href="/<%- userd.plano_de_gas %>" target="_blank"> Ver plano de gas </a>
+                    </td>
+                    
+                    <td>
+                        <a href="/<%- userd.planoMunicipal %>" target="_blank"> Ver plano municipal </a>
+                    </td>
+                    
+                    <td>
+                        <a href="/<%- userd.plano_de_evacuacion %>" target="_blank"> Ver plano de evacuación </a>
+                    </td>
+                    
+
+                    <td>
+                        <a href="/<%- userd.carga_de_matafuego %>" target="_blank"> Ver carga de matafuego </a>
+                    </td>
+                    
+                    <td><%- userd.metros_a_habilitar %></td>
+                    
+                    <% if (userd.matafuego == 'si') { %>
+                        <td><%- userd.matafuego_num %></td><% } else { %>
+                        <td><%- userd.matafuego %></td>
+                    <% } %>
+                    <% if (userd.luz_de_emergencia == 'si') { %>
+                        <td><%- userd.luz_de_emergencia_num %></td><% } else { %>
+                        <td><%- userd.luz_de_emergencia %></td>
+                    <% } %>
+                    <% if (userd.termica_y_disyuntor == 'si') { %>
+                        <td><%- userd.termica_y_disyuntor_num %></td><% } else { %>
+                        <td><%- userd.termica_y_disyuntor %></td>
+                    <% } %>
+
+                    <!-- Opciones -->
+                    <% if (userd.estado != 'aprobado') { %>
+                        <td class="aceptar-rechazar">
+                            <button data-id="solicitudes" onclick="aceptarSolicitud(this)"><i class="fa fa-check-square-o icono-verde" aria-hidden="true"></i></button>
+                            <button data-id="solicitudes" onclick="rechazarSolicitud(this, '<%= userd.id_solicitador %>')"><i class="fa fa-times-circle-o icono-rojo" aria-hidden="true"></i></button>
+                        </td>
+                    <% } %>
+                </tr>
+            
+
+        </tbody>
+    </table><% } %>
+
+    <!-- TABLA SEGUNRUBRO -->
+    <% if (usersr.completo == 1) { %><table class="bloque">
+        <thead>
+            <tr>
+                <th>Estado</th>
+                <th>Poliza</th>
+                <th>Asistencia Médica</th>
+                <th>Documentación Técnica</th>
+                <% if (usersr.estado != 'aprobado') { %>
+                    <th>Opciones</th>
+                <% } %>
+            </tr>
+        </thead>
+        <tbody>
+            
+                <tr class="registros">
+                    <% if (usersr.estado == 'aprobado') { %>
+                        <td style="color: #098c42;"><%- usersr.estado %></td>
+                    <% } else { %>
+                        <td><%- usersr.estado %></td>
+                    <% } %>
+
+                    <td>
+                        <a href="/<%- usersr.poliza %>" target="_blank"> Ver póliza de seguro </a>
+                    </td>
+
+                    <td>
+                        <a href="/<%- usersr.asistenciaMedica %>" target="_blank"> Ver asistencia médica </a>
+                    </td>
+
+                    <td>
+                        <a href="/<%- usersr.documentacionTecnica %>" target="_blank"> Ver documentación técnica </a>
+                    </td>
+
+                    <!-- Opciones -->
+                    <% if (usersr.estado != 'aprobado') { %>
+                        <td class="aceptar-rechazar">
+                            <button data-id="segunrubro" onclick="aceptarSolicitud(this)"><i class="fa fa-check-square-o icono-verde" aria-hidden="true"></i></button>
+                            <button data-id="segunrubro" onclick="rechazarSolicitud(this, '<%= usersr.id_solicitador %>')"><i class="fa fa-times-circle-o icono-rojo" aria-hidden="true"></i></button>
+                        </td>
+                    <% } %>
+                </tr>
+            
+
+        </tbody>
+    </table><% } %>
+</div>
+
+
+<script>
+    async function eliminarDocumentoZ(id) {
+        const result = await fetch(`/zonificacion/${id}/eliminar`, {
+            method: 'delete',
+        });
+
+        const data = await result.json();
+
+        if(data.success === true){
+            location.reload();
+        } else {
+            alert('Error al eliminar el documento');
+        }
+    }
+
+    async function eliminarDocumentoSolic(id) {
+        const result = await fetch(`/solicitudes/${id}/eliminar`, {
+            method: 'delete',
+        });
+
+        const data = await result.json();
+
+        if(data.success === true){
+            location.reload();
+        } else {
+            alert('Error al eliminar el documento');
+        }
+    }
+
+    async function eliminarDocumentoSR(id) {
+        const result = await fetch(`/segunrubro/${id}/eliminar`, {
+            method: 'delete',
+        });
+
+        const data = await result.json();
+
+        if(data.success === true){
+            location.reload();
+        } else {
+            alert('Error al eliminar el documento');
+        }
+    }
+
+    function aceptarSolicitud (button) {
+        const tablas = button.getAttribute('data-id');
+
+        const tabla = {
+        tabla: tablas,
+    };
+        fetch('/aprobado', {
+            method: 'POST',
+            headers: {
+                "Content-Type": 'application/json'
+            },
+            body: JSON.stringify(tabla)
+        })
+        .then ( (response) => response.json())
+    }
+
+    function rechazarSolicitud (button, userId) {
+        const tablas = button.getAttribute('data-id');
+
+        const datos = {
+        tabla: tablas,
+        id: userId
+    };
+        fetch('/desaprobado', {
+            method: 'POST',
+            headers: {
+                "Content-Type": 'application/json'
+            },
+            body: JSON.stringify(datos)
+        })
+        .then ( (response) => response.json())
+            .then ( (respuestaDatos) => {
+                if( respuestaDatos.ok ) {
+                    window.location.href = `/enviarRechazo?tabla=${respuestaDatos.tabla}&id=${respuestaDatos.id}`;
+                } else {
+                    alert(respuestaDatos.message)
+                }
+            })
+    }
+
+
+    /*function aceptarSolicitud (userId) {
+        fetch(`/aprobado/${userId}`, {
+            method: 'POST',
+            headers: {
+                "Content-Type": 'application/json'
+            }
+        })
+        .then ((response) => response.json())
+        .then ((responde) => {
+            
+        });
+        console.log(userId)
+    }*/
+
+        
+</script>
+
+</body>
+</html>

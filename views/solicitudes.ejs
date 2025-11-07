@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../public/css/solicitudes.css">
+    <link rel="stylesheet" href="../public/css/header-footer-cerrar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <div class="contenedor">
+            <a href="https://chivilcoy.gov.ar/">
+                <img class="logo" src="https://chivilcoy.gov.ar/wp-content/uploads/2023/02/logo-municipalidad-chivilcoy.png" alt="">
+            </a>
+            
+            <div class="menu">
+                <a href="/">Nuestro Chivilcoy</a>
+                <a href="/">Equipo de Gobierno▾</a>
+                <a href="https://chivilcoy.gov.ar/hcd/">Concejo Deliberante</a>
+                <a href="https://chivilcoy.gov.ar/transparencia/">Transparencia</a>
+                <a href="/">Accesos▾</a>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <div class="mi_icono">
+            <a href="/" class="fa fa-long-arrow-left" aria-hidden="true"></a>
+        </div>
+        <div class="cerrarSesion"><a href="/logout">Cerrar Sesión</a></div>
+    </div>
+    <div class="bloque">
+        <% solicitador.forEach(function(user) { %>
+            <div class="solicitud">
+                <div class="nombre">
+                    <p class="nombre_of"><%- user.nombre %></p>
+                    <p class="apellido"><%- user.apellido %></p>
+                    <p class="apellido"><%- user.completo %></p>
+                    <div class="email">
+                        <i class="fa fa-envelope-o" aria-hidden="true"><%- user.email %></i>
+    
+                    </div>
+                </div>
+                <div class="ojo">
+
+                    <a href="/documentos/<%- user.id %>" class="a"> <i class="fa fa-eye" aria-hidden="true"></i> </a>
+                </div>
+                
+            </div>
+            
+        <% }); %>
+        
+    </div>
+</body>
+</html>

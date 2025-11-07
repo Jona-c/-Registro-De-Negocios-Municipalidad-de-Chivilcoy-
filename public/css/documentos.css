@@ -1,0 +1,131 @@
+/* General */
+body {
+    margin: 0;
+    background-image: url('../Imagenes/Fondo.png');
+    background-size: cover;
+    background-attachment: fixed;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+/*---------------------------HEADER---------------------------*/
+
+/*---------------------------BODY---------------------------*/
+
+
+.bloque .documentos {
+    padding: 0 10px;
+    width: 200px;
+    margin: 5%;
+    background-color: #fff;
+    border-radius: 10px;
+    text-align: center;
+}
+
+
+td .lapiz, td .eliminar {
+    display: inline-block;
+    padding: 5px;
+    margin: 0 5px;
+    border: 1px solid black;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+
+
+
+td button {
+    margin-left: 5px;
+    padding: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.cuerpo {
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    width: 95%;
+    margin: 10px auto 20px auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse; /* Esto elimina los espacios entre las celdas */
+}
+
+th, td {
+    padding: 8px; /* Reduce el relleno en las celdas */
+    text-align: center; /* Centra el texto */
+    border: 1px solid #ddd; /* Agrega un borde para hacer que la tabla sea más visible */
+}
+
+th {
+    background-color: #f2f2f2; /* Color de fondo para los encabezados */
+}
+
+tbody tr:hover {
+    background-color: #f5f5f5; /* Efecto hover en las filas */
+}
+
+.boton-crear {
+    background-color: #4CAF50; /* Color verde */
+    color: white; /* Color del texto */
+    border: none; /* Sin borde */
+    padding: 15px 32px; /* Espaciado interno */
+    text-align: center; /* Centrar el texto */
+    text-decoration: none; /* Sin subrayado */
+    display: inline-block; /* Permitir establecer ancho y alto */
+    font-size: 16px; /* Tamaño de fuente */
+    margin: 4px 2px; /* Espaciado externo */
+    cursor: pointer; /* Cambiar el cursor al pasar por encima */
+    border-radius: 5px; /* Bordes redondeados (opcional) */
+    transition: background-color 0.3s; /* Transición suave para el color */
+}
+
+/* Cambiar color al pasar el mouse */
+.boton-crear:hover {
+    background-color: #45a049; /* Color verde más oscuro al pasar el mouse */
+}
+
+.bloque{
+    margin-bottom: 25px;
+}
+
+.registros{
+    position: relative;
+}   
+  
+  .aceptar-rechazar {
+    display: flex;
+    flex-direction: column;
+    right: 0;
+  }
+
+  .icono-verde {
+    color: green;
+    border-color: transparent;
+    transition: transform 0.2s ease; 
+    background-color: transparent;
+}
+
+.icono-rojo {
+    color: red;
+    border-color: transparent;
+    transition: transform 0.2s ease; 
+    background-color: transparent;
+}
+
+.icono-rojo:hover{
+    transform: scale(1.8);
+    cursor: pointer;
+}
+
+.icono-verde:hover{
+    transform: scale(1.8);
+    cursor: pointer;
+}
+
+.fa {
+    margin: 5px 0; 
+}

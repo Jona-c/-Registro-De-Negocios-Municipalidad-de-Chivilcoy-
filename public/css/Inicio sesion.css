@@ -1,0 +1,269 @@
+body{
+    margin: 0;
+    background-image: url('../Imagenes/Fondo.png');
+    background-size: cover;
+    background-attachment: fixed;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+/*---------------------------HEADER---------------------------*/
+
+header .contenedor {
+    display: flex;
+    background-color: #098c42;
+}
+
+header .contenedor .logo {
+    margin: 8px;
+    margin-left: 50px;
+    margin-right: 200px;
+}
+
+header .contenedor .menu {
+    display: flex;
+    /*background-image: linear-gradient(90deg, green, rgb(12, 58, 54));*/
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+header .contenedor .menu a {
+    padding-left: 10px;
+    padding-right: 10px;
+    text-decoration: none;
+    color: #ffffff99;
+    font-size: 16px;
+    align-items: center;
+}
+
+header .contenedor .menu a:hover {
+    cursor: pointer;
+    color: #ffff;
+}
+
+.division {display: flex;}
+
+.descripcion {
+    display: grid;
+    width: 50%;
+    align-items: center;
+    justify-content: center;
+}
+
+.descripcion h2 {
+    text-align: center;
+    color: white;
+    font-size: 50px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.descripcion p {
+    text-align: center;
+    color: #000;
+    font-size: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);}
+
+
+
+/*---------------------------BODY---------------------------*/
+
+.cuerpo {
+    padding: 2% 0 5% 0;
+    width: 50%;                         /*width 50%*/
+}
+
+.cuerpo a {
+    text-align: center;
+    display: block;
+}
+
+.cuerpo img {
+    width: 20%;
+    margin: 30px;
+}
+
+.cuerpo .bloque {
+    margin: auto;
+    background-color: #ffff;
+    width: 40%;
+    text-align: center;
+    border-radius: 30px;
+    width: 65%;                                 /*width 65%*/
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.cuerpo .bloque form {
+    display: grid;
+}
+
+.cuerpo .bloque form input {
+    padding: 10px;
+    margin: 5px 30px 5px 30px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    width: 60%;
+    margin: auto;
+    margin-bottom: 15px;
+}
+
+.cuerpo .bloque .iniciar {
+    margin: 30px 0;
+    margin: auto;
+    padding: 5px 50px;
+    background-color: #28a745;
+    border: 5px solid #28a745;
+    color: #fff;
+    font-size: 16px;
+    width: 50%;
+    text-align: center;
+}
+
+.cuerpo .bloque .iniciar a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.cuerpo .bloque .registrar {
+    margin: 30px 0;
+    padding: 5px 50px;
+    color:#098c42;
+    text-align: center;
+    width: 40%;
+    margin: auto;
+    text-decoration: none;
+}
+
+.cuerpo .bloque button:hover {
+    cursor: pointer;
+}
+
+.error {
+    color: red;
+}
+
+
+/*---------------------------FOOTER---------------------------*/
+
+.footer {
+    background-color: #343a40;
+    color: #fff;
+    padding: 20px 0;
+    font-family: Arial, sans-serif;
+  }
+  
+  .footer-container {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+    text-align: left; /* Para alinear los textos a la izquierda */
+  }
+  
+  .footer-section h3 {
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 25px;
+  }
+  
+  .contact-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    line-height: 1.8;
+  }
+  
+  .contact-list li {
+    font-size: 15px;
+  }
+  
+  .contact-link {
+    color: #4CAF50;
+    text-decoration: none;
+  }
+  
+  .contact-link:hover {
+    text-decoration: underline;
+  }
+  
+  .social-icons {
+    display: flex;
+    gap: 30px;
+  }
+  
+  .social-icons a {
+    font-size: 40px;
+    color: #fff;
+  }
+  
+  .social-icons a:hover {
+    color: #ccc;
+  }
+
+  .fa-facebook{
+    color: blue;
+  }
+
+  .fa-twitter{
+    color: #4c81e2;
+  }
+
+  .fa-instagram{
+    color: #df5c87;
+  }
+
+  .fa-youtube{
+    color: red;
+  }
+  
+  .divider {
+    border-top: 1px solid #666;
+    margin: 20px auto;
+    width: 80%;
+  }
+  
+  .footer-bottom {
+    display: flex;
+    justify-content: center; /* Centra el contenido horizontalmente */
+    align-items: center;     /* Centra el contenido verticalmente */
+    text-align: start;      /* Centra el texto */
+    font-size: 12px;
+    color: #ccc;
+    line-height: 1.5;
+    padding: 10px 20px;
+  }
+  
+  .footer-text {
+    max-width: 80%;
+    font-size: 15px;
+  }.footer-bottom {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    font-size: 12px;
+    color: #ccc;
+    line-height: 1.5;
+  }
+  
+  .footer-logo {
+    margin-right: auto; /* Mueve la imagen al inicio del contenedor */
+    width: 50px; /* Ajusta el tamaño del logo */
+    height: auto;
+  }
+  
+  .footer-text {
+    margin: auto; /* Centra el texto en el contenedor */
+    text-align: center;
+  }
+  
+  
+  .footer-bottom .footer-logo {
+    width: 255px;
+    height: auto;
+  }
+  
+  .footer-bottom .footer-text {
+    max-width: 80%;
+    text-align: left;
+  }
+  

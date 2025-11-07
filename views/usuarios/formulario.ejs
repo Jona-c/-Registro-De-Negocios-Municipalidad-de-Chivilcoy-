@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+
+
+    <%- include('../commons/headers.ejs') %>
+
+
+<body>
+    <header>
+        <div class="contenedor">
+            <a href="https://chivilcoy.gov.ar/">
+                <img class="logo" src="https://chivilcoy.gov.ar/wp-content/uploads/2023/02/logo-municipalidad-chivilcoy.png" alt="">
+            </a>
+            
+            <div class="menu">
+                <a href="/">Nuestro Chivilcoy</a>
+                <a href="/">Equipo de Gobierno▾</a>
+                <a href="https://chivilcoy.gov.ar/hcd/">Concejo Deliberante</a>
+                <a href="https://chivilcoy.gov.ar/transparencia/">Transparencia</a>
+                <a href="/">Accesos▾</a>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <div class="mi_icono">
+            <a href="http://localhost:3000/enviarSolicitud" class="fa fa-long-arrow-left" aria-hidden="true"></a>
+        </div>
+        <div class="cerrarSesion"><a href="/logout">Cerrar Sesión</a></div>
+    </div>
+
+    <div class="cuerpo-form">
+        
+        <div class="bloque">
+            
+            <a href="https://chivilcoy.gov.ar/">
+                <img src="https://app.chivilcoy.gov.ar/imagenes/logo_muni.png" alt="Logo Municipalidad de Chivilcoy">
+            </a>
+            
+                <input type="hidden" name="id" value="<%= solicitud.id %>">
+
+                <label style="font-size: 20px;" for="plano_electrico">Plano e Informe Electrico</label>
+                <% if (!solicitud.plano_electrico) { %>
+                    <input type="file" name="plano_electrico" required/>
+                <% } else { %>
+                    <input type="file" name="plano_electrico" style="display: none;" required/>
+                    <br><a href="/<%= solicitud.plano_electrico %>" style="font-size: 18px; text-decoration: none; background-color: #fff; padding: 15px 2px; border-radius: 5px; color: blueviolet; text-align: center;" target="_blank">Ver Plano Eléctrico</a><br><br>
+                <% } %>
+
+                <label style="font-size: 20px;" for="plano_de_gas">Plano e Informe de gas</label>
+                <% if (!solicitud.plano_de_gas) { %>
+                    <input type="file" name="plano_de_gas" required/>
+                <% } else { %>
+                    <input type="file" name="plano_de_gas" style="display: none;" required/>
+                    <br><a href="/<%= solicitud.plano_de_gas %>" style="font-size: 18px; text-decoration: none; background-color: #fff; padding: 15px 2px; border-radius: 5px; color: blueviolet; text-align: center;" target="_blank">Ver Plano de Gas</a><br><br>
+                <% } %>
+
+                <label style="font-size: 20px;" for="planoMunicipal">Plano municipal aprobado</label>
+                <% if (!solicitud.planoMunicipal) { %>
+                    <input type="file"  name="planoMunicipal" required>
+                <% } else { %>
+                    <input type="file"  name="planoMunicipal" style="display: none;" required>
+                    <br><a href="/<%= solicitud.planoMunicipal %>" style="font-size: 18px; text-decoration: none; background-color: #fff; padding: 15px 2px; border-radius: 5px; color: blueviolet; text-align: center;" target="_blank">Ver Plano Municipal</a><br><br>
+                <% } %>
+
+                <h1> Estudio de seguridad</h1>
+
+
+                <label style="font-size: 20px;" for="plano_de_evacuacion">Plano de Evacuacion</label>
+                <% if (!solicitud.plano_de_evacuacion) { %>
+                    <input type="file" name="plano_de_evacuacion" required/>
+                <% } else { %>
+                    <input type="file" name="plano_de_evacuacion" style="display: none;" required/>
+                    <br><a href="/<%= solicitud.plano_de_evacuacion %>" style="font-size: 18px; text-decoration: none; background-color: #fff; padding: 15px 2px; border-radius: 5px; color: blueviolet; text-align: center;" target="_blank">Ver Plano de Evacuación</a><br><br>
+                <% } %>
+                
+
+                <label style="font-size: 20px;" for="carga_de_matafuego">Carga de matafuego</label>
+                <% if (!solicitud.carga_de_matafuego) { %>
+                    <input type="file" name="carga_de_matafuego" required/>
+                <% } else { %>
+                    <input type="file" name="carga_de_matafuego" style="display: none;" required/>
+                    <br><a href="/<%= solicitud.carga_de_matafuego %>" style="font-size: 18px; text-decoration: none; background-color: #fff; padding: 15px 2px; border-radius: 5px; color: blueviolet; text-align: center;" target="_blank">Ver Carga de Matafuego</a><br><br>
+                <% } %>
+                
+                <label for="metros_a_habilitar">Metros a habilitar</label>
+                <input type="number"  name="metros_a_habilitar" value="<%= solicitud.metros_a_habilitar %>" required>
+                
+                <h1> Medidas de seguridad</h1>
+
+                <div class="campo-con-numero">
+                    <label for="matafuego">Matafuego</label>
+                    <input type="radio" name="matafuego" value="si" id="matafuego_si"
+                        <%= solicitud.matafuego === 'si' ? 'checked' : '' %>>
+                <label for="matafuego_si">Sí</label>
+        
+                <input type="radio" name="matafuego" value="no" id="matafuego_no"
+                        <%= solicitud.matafuego === 'no' ? 'checked' : '' %>>
+                <label for="matafuego_no">No</label>
+                    <input type="number" name="matafuego_num" id="matafuego_num" placeholder="N°" >
+                </div>
+                
+                <div class="campo-con-numero">
+                    <label for="luz_de_emergencia">Luz de Emergencia</label>
+                    <input type="radio" name="luz_de_emergencia" value="si" id="luz_emergencia_si"
+                        <%= solicitud.luz_de_emergencia === 'si' ? 'checked' : '' %>>
+                    <label for="luz_emergencia_si">Sí</label>
+        
+                    <input type="radio" name="luz_de_emergencia" value="no" id="luz_emergencia_no"
+                        <%= solicitud.luz_de_emergencia === 'no' ? 'checked' : '' %>>
+                    <label for="luz_emergencia_no">No</label>
+                    <input type="number" name="luz_de_emergencia_num" placeholder="N°" >
+                </div>
+                
+                <div class="campo-con-numero">
+                    <label for="termica_y_disyuntor">Térmica y Disyuntor</label>
+                    <input type="radio" name="termica_y_disyuntor" value="si" id="termica_disyuntor_si"
+                        <%= solicitud.termica_y_disyuntor === 'si' ? 'checked' : '' %>>
+                    <label for="termica_disyuntor_si">Sí</label>
+
+                    <input type="radio" name="termica_y_disyuntor" value="no" id="termica_disyuntor_no"
+                        <%= solicitud.termica_y_disyuntor === 'no' ? 'checked' : '' %>>
+                    <label for="termica_disyuntor_no">No</label>
+                    <input type="number" name="termica_y_disyuntor_num" placeholder="N°" >
+                </div>
+
+                <button class="guardar" type="submit">Guardar Formulario</button>
+                
+        </div>  
+    </div>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Atención las 24 horas</h3>
+                <ul class="contact-list">
+                    <li>• Emergencias: 911</li>
+                    <li>• Bomberos: 100</li>
+                    <li>• Emergencias médicas: 107</li>
+                    <li>• Adicciones: 141</li>
+                    <li>• Violencia de género: 144</li>
+                    <li>• <a href="#" class="contact-link">Más teléfonos útiles</a></li>
+                </ul>
+            </div>
+        
+            <div class="footer-section">
+                <h3>Redes sociales</h3>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/?locale=es_LA"><i class="fa fa-facebook"></i></a>
+                    <a href="https://x.com/?lang=es"><i class="fa fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/"><i class="fa fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/"><i class="fa fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <hr class="divider">
+    
+        <div class="footer-bottom">
+            <img src="https://chivilcoy.gov.ar/wp-content/uploads/2023/02/logo-municipalidad-chivilcoy.png" alt="Logo Municipalidad de Chivilcoy" class="footer-logo">
+            <div class="footer-text">
+                <p>Municipalidad de Chivilcoy | 25 de Mayo N° 35 | Provincia de Buenos Aires | Argentina</p>
+                <p>Teléfonos: 0800-999-6864 / (02346) 430142 / 422422</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+const button = document.querySelector('.guardar');
+
+const inputid = document.querySelector('input[name="id"]');
+const inputplano_electrico = document.querySelector('input[name="plano_electrico"]');
+const inputplano_de_gas = document.querySelector('input[name="plano_de_gas"]');
+const inputplano_de_evacuacion = document.querySelector('input[name="plano_de_evacuacion"]');
+const inputcarga_de_matafuego = document.querySelector('input[name="carga_de_matafuego"]');
+const inputmetros_a_habilitar = document.querySelector('input[name="metros_a_habilitar"]');
+const inputmatafuego = document.querySelector('input[name="matafuego"]');
+const inputmatafuegoSi = document.getElementById('matafuego_si');
+const inputmatafuegoNo = document.getElementById('matafuego_no');
+const inputluz_de_emergencia = document.querySelector('input[name="luz_de_emergencia"]');
+const inputLuzSi = document.getElementById('luz_emergencia_si');
+const inputLuzNo = document.getElementById('luz_emergencia_no');
+const inputtermica_y_disyuntor= document.querySelector('input[name="termica_y_disyuntor"]');
+const inputTermicaSi = document.getElementById('termica_disyuntor_si');
+const inputTermicaNo = document.getElementById('termica_disyuntor_no');
+const inputplanoMunicipal = document.querySelector('input[name="planoMunicipal"]');
+const inputmatafuego_num = document.querySelector('input[name="matafuego_num"]');
+const inputluz_de_emergencia_num = document.querySelector('input[name="luz_de_emergencia_num"]');
+const inputtermica_y_disyuntor_num = document.querySelector('input[name="termica_y_disyuntor_num"]');
+const numeroMatafuego = document.getElementById('matafuego_num');
+
+const tiposPermitidos = ['image/jpg', 'image/png', 'image/jpeg', 'application/pdf'];
+
+inputmatafuegoSi.addEventListener("click", () => {
+    if (inputmatafuegoSi.checked) {
+        inputmatafuego.value = 'si'
+    }
+    console.log("aca dice siu", inputmatafuego.value);
+    numeroMatafuego.classList.remove("ocultar");
+    
+});
+
+inputmatafuegoNo.addEventListener("click", () => {
+    if (inputmatafuegoNo.checked) {
+        inputmatafuego.value = 'no'
+    }
+    console.log("aca dice no", inputmatafuego.value);
+    numeroMatafuego.classList.add("ocultar");
+
+});
+
+
+inputLuzSi.addEventListener("click", () => {
+    if (inputLuzSi.checked) {
+        inputluz_de_emergencia.value = 'si'
+    }
+    console.log("aca dice siu", inputluz_de_emergencia.value);
+    
+});
+
+inputLuzNo.addEventListener("click", () => {
+    if (inputLuzNo.checked) {
+        inputluz_de_emergencia.value = 'no'
+    }
+    console.log("aca dice no", inputluz_de_emergencia.value);
+});
+
+
+inputTermicaSi.addEventListener("click", () => {
+    if (inputTermicaSi.checked) {
+        inputtermica_y_disyuntor.value = 'si'
+    }
+    console.log("aca dice siu", inputtermica_y_disyuntor.value);
+    
+});
+
+inputTermicaNo.addEventListener("click", () => {
+    if (inputTermicaNo.checked) {
+        inputtermica_y_disyuntor.value = 'no'
+    }
+    console.log("aca dice no", inputtermica_y_disyuntor.value);
+});
+
+
+button.addEventListener("click", async (event) => {
+    event.preventDefault();
+
+    /*if (!inputplano_electrico.files[0]) {    
+        alert("Debe subir el plano e informe eléctrico");
+        return false;
+    } else if (!tiposPermitidos.includes(inputplano_electrico.files[0].type)) {
+        alert("El archivo del plano eléctrico debe ser JPG, PNG, JPEG o PDF");
+        document.querySelector('input[name="plano_electrico"]').value = '';
+        return false;
+    }
+
+    if (!inputplano_de_gas.files[0]) {    
+        alert("Debe subir el plano e informe de gas");
+        return false;
+    } else if (!tiposPermitidos.includes(inputplano_de_gas.files[0].type)) {
+        alert("El archivo del plano de gas debe ser JPG, PNG, JPEG o PDF");
+        document.querySelector('input[name="plano_de_gas"]').value = '';
+        return false;
+    }
+
+    if (!inputplanoMunicipal.files[0]) {    
+        alert("Debe subir el plano municipal aprobado");
+        return false;
+    } else if (!tiposPermitidos.includes(inputplanoMunicipal.files[0].type)) {
+        alert("El archivo del plano municipal debe ser JPG, PNG, JPEG o PDF");
+        document.querySelector('input[name="planoMunicipal"]').value = '';
+        return false;
+    }
+
+    if (!inputplano_de_evacuacion.files[0]) {    
+        alert("Debe subir el plano de evacuación");
+        return false;
+    } else if (!tiposPermitidos.includes(inputplano_de_evacuacion.files[0].type)) {
+        alert("El archivo del plano de evacuación debe ser JPG, PNG, JPEG o PDF");
+        document.querySelector('input[name="plano_de_evacuacion"]').value = '';
+        return false;
+    }
+
+    if (!inputcarga_de_matafuego.files[0]) {    
+        alert("Debe subir la carga de matafuego");
+        return false;
+    } else if (!tiposPermitidos.includes(inputcarga_de_matafuego.files[0].type)) {
+        alert("El archivo de la carga de matafuego debe ser JPG, PNG, JPEG o PDF");
+        document.querySelector('input[name="carga_de_matafuego"]').value = '';
+        return false;
+    }*/
+
+    if (!inputmetros_a_habilitar.value) {
+        alert('Debe ingresar los metros a habilitar');
+        return;
+    }
+
+    if (!inputmatafuego.value || !inputmatafuego_num.value) {
+        alert('Debe ingresar el número de matafuegos');
+        return;
+    }
+
+    if (!inputluz_de_emergencia.value || !inputluz_de_emergencia_num.value) {
+        alert('Debe ingresar el número de luces de emergencia');
+        return;
+    }
+
+    if (!inputtermica_y_disyuntor.value || !inputtermica_y_disyuntor_num.value) {
+        alert('Debe ingresar el número de térmicas y disyuntores');
+        return;
+    }
+
+    
+            Swal.fire({
+                title: 'Formulario completado',
+                text: 'Espere su respuesta',
+                icon: 'success',
+                confirmButtonText: 'Aceptar'
+            }).then(async(result) => {
+                if (result.isConfirmed) {
+                    var fd = new FormData();
+                    fd.append('id', inputid.value);
+                    fd.append('metros_a_habilitar', inputmetros_a_habilitar.value);
+                    fd.append('matafuego', inputmatafuego.value);
+                    fd.append('luz_de_emergencia', inputluz_de_emergencia.value);
+                    fd.append('termica_y_disyuntor', inputtermica_y_disyuntor.value);
+
+                    if (inputplano_electrico.files.length > 0 || 
+                        inputplano_de_gas.files.length > 0 || 
+                        inputplano_de_evacuacion.files.length > 0 || 
+                        inputcarga_de_matafuego.files.length > 0 || 
+                        inputplanoMunicipal.files.length > 0) {
+                        console.log("deberia entrar porque tiene datos");
+                        
+                        fd.append('plano_electrico', inputplano_electrico.files[0]);
+                        fd.append('plano_de_gas', inputplano_de_gas.files[0]);
+                        fd.append('plano_de_evacuacion', inputplano_de_evacuacion.files[0]);
+                        fd.append('carga_de_matafuego', inputcarga_de_matafuego.files[0]);
+                        fd.append('planoMunicipal', inputplanoMunicipal.files[0]);
+                    }
+                    
+                    fd.append('matafuego_num', inputmatafuego_num.value);
+                    fd.append('luz_de_emergencia_num', inputluz_de_emergencia_num.value);
+                    fd.append('termica_y_disyuntor_num', inputtermica_y_disyuntor_num.value);
+
+
+                    const ajax = await fetch('/solicitudes',{
+                        method: 'post',
+                        body: fd,
+                    });
+
+                    const resultado = await ajax.json();
+
+                        window.location.href = '/enviarSolicitud';
+                    
+
+                }
+            });
+        });
+    </script>

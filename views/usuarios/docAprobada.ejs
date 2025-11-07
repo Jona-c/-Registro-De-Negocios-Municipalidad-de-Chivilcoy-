@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <%- include('../commons/headers.ejs') %>
+
+    <body>
+        <header>
+            <div class="contenedor">
+                <a href="https://chivilcoy.gov.ar/">
+                    <img class="logo" src="https://chivilcoy.gov.ar/wp-content/uploads/2023/02/logo-municipalidad-chivilcoy.png" alt="">
+                </a>
+                
+                <div class="menu">
+                    <a href="/">Nuestro Chivilcoy</a>
+                    <a href="/">Equipo de Gobierno▾</a>
+                    <a href="https://chivilcoy.gov.ar/hcd/">Concejo Deliberante</a>
+                    <a href="https://chivilcoy.gov.ar/transparencia/">Transparencia</a>
+                    <a href="/">Accesos▾</a>
+                </div>
+            </div>
+        </header>
+        <div class="container">
+            <div class="mi_icono">
+                <a href="http://localhost:3000/solicitudes" class="fa fa-long-arrow-left" aria-hidden="true"></a>
+            </div>
+            <div class="cerrarSesion"><a href="/logout">Cerrar Sesión</a></div>
+        </div>
+        <div class="cuerpo paso">
+            <table class="bloque">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>plano electrico</th>
+                        <th>plano de gas</th>
+                        <th>Plano Municipal</th>
+                        <th>plano de evacuacion</th>
+                        <th>carga de matafuego</th>
+                        <th>metros a habilitar</th>
+                        <th>matafuego</th>
+                        <th>cantidad. de matafuego</th>
+                        <th>Luz de emergencia</th>
+                        <th>cantidad de luz de emergencia</th>
+                        <th>termica y disyuntor</th>
+                        <th>cantidad de termica y disyuntor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% usuarios.forEach((user) => { %>
+                        <tr>
+                            <td><%- user.id %></td>
+
+                            <td>
+                                <a href="<%- user.plano_electrico %>" target="_blank">
+                                    <% if(user.plano_electrico && user.plano_electrico.match(/\.(jpg|jpeg|png|)$/i)) { %>
+                                        <img src="<%- user.plano_electrico %>" alt="Plano Eléctrico">
+                                    <% } else { %>
+                                        Ver archivo
+                                    <% } %>
+                                </a>
+                            </td>
+                            
+                            <td>
+                                <a href="<%- user.plano_de_gas %>" target="_blank">
+                                    <% if(user.plano_de_gas && user.plano_de_gas.match(/\.(jpg|jpeg|png)$/i)) { %>
+                                        <img src="<%- user.plano_de_gas %>" alt="Plano de Gas">
+                                    <% } else { %>
+                                        Ver archivo
+                                    <% } %>
+                                </a>
+                            </td>
+                            
+                            <td>
+                                <a href="<%- user.planoMunicipal %>" target="_blank">
+                                    <% if(user.planoMunicipal && user.planoMunicipal.match(/\.(jpg|jpeg|png)$/i)) { %>
+                                        <img src="<%- user.planoMunicipal %>" alt="Plano Municipal">
+                                    <% } else { %>
+                                        Ver archivo
+                                    <% } %>
+                                </a>
+                            </td>
+
+                            <td>
+                                <a href="<%- user.plano_de_evacuacion %>" target="_blank">
+                                    <% if(user.plano_de_evacuacion && user.plano_de_evacuacion.match(/\.(jpg|jpeg|png)$/i)) { %>
+                                        <img src="<%- user.plano_de_evacuacion %>" alt="Plano de Evacuación">
+                                    <% } else { %>
+                                        Ver archivo
+                                    <% } %>
+                                </a>
+                            </td>
+                            
+
+                            <td>
+                                <a href="<%- user.carga_de_matafuego %>" target="_blank">
+                                    <% if(user.carga_de_matafuego && user.carga_de_matafuego.match(/\.(jpg|jpeg|png)$/i)) { %>
+                                        <img src="<%- user.carga_de_matafuego %>"" alt="Carga de Matafuego">
+                                    <% } else { %>
+                                        Ver archivo
+                                    <% } %>
+                                </a>
+                            </td>
+                            
+                            <td><%- user.metros_a_habilitar %></td>
+                            <td><%- user.matafuego %></td>
+                            <td><%- user.matafuego_num %></td>
+                            <td><%- user.luz_de_emergencia %></td>
+                            <td><%- user.luz_de_emergencia_num %></td>
+                            <td><%- user.termica_y_disyuntor %></td>
+                            <td><%- user.termica_y_disyuntor_num %></td>
+                            <td>
+                                <button onclick="eliminarsolicitudes(<%- user.id %>)">🗑️</button>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+       
+        <script>
+            async function eliminarsolicitudes(id) {
+                const result = await fetch(`/solicitudes/${id}/eliminar`, {
+                    method: 'delete',
+                });
+
+                const data = await result.json();
+
+                if(data.success == true){
+                    location.reload();
+                }
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/public/css/headers.css">
+    <link rel="stylesheet" href="/public/css/header-footer-cerrar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <div class="contenedor">
+            <a href="https://chivilcoy.gov.ar/">
+                <img class="logo" src="https://chivilcoy.gov.ar/wp-content/uploads/2023/02/logo-municipalidad-chivilcoy.png" alt="">
+            </a>
+            
+            <div class="menu">
+                <a href="/">Nuestro Chivilcoy</a>
+                <a href="/">Equipo de Gobierno▾</a>
+                <a href="https://chivilcoy.gov.ar/hcd/">Concejo Deliberante</a>
+                <a href="https://chivilcoy.gov.ar/transparencia/">Transparencia</a>
+                <a href="/">Accesos▾</a>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <div class="mi_icono">
+            <a href="http://localhost:3000/enviarSolicitud" class="fa fa-long-arrow-left" aria-hidden="true"></a>
+        </div>
+        <div class="cerrarSesion"><a href="/logout">Cerrar Sesión</a></div>
+    </div>
+    <div class="cuerpo-form">
+        <div class="bloque">
+            <a href="https://chivilcoy.gov.ar/">
+                <img src="https://app.chivilcoy.gov.ar/imagenes/logo_muni.png" alt="Logo Municipalidad de Chivilcoy">
+            </a>
+        <!--<form  action="/usuarios" method="post" enctype="multipart/form-data">-->
+            <input type="hidden" name="id" value="<%- solicitud.id %>">
+            <h1>Documentación</h1>
+            <label style="font-size: 20px;">Póliza de seguro</label>
+            <% if (!solicitud.poliza) { %>
+                <input type="file" name="poliza" required>
+            <% } else { %>
+                <input type="file" name="poliza" style="display: none;" required>
+                <br><a href="/<%= solicitud.poliza %>" style="font-size: 18px; text-decoration: none; background-color: #fff; padding: 15px 2px; border-radius: 5px; color: blueviolet; text-align: center;" target="_blank">Ver Póliza</a><br><br>
+            <% } %>
+            <label style="font-size: 20px;">Asistencia Médica</label>
+            <% if (!solicitud.asistenciaMedica) { %>
+                <input type="file" name="asistenciaMedica" required>
+            <% } else { %>
+                <input type="file" name="asistenciaMedica" style="display: none;" required>
+                <br><a href="/<%= solicitud.asistenciaMedica %>" style="font-size: 18px; text-decoration: none; background-color: #fff; padding: 15px 2px; border-radius: 5px; color: blueviolet; text-align: center;" target="_blank">Ver Asistencia Médica</a><br><br>
+            <% } %>
+            <label style="font-size: 20px;">Documentación Técnica</label>
+            <% if (!solicitud.documentacionTecnica) { %>
+                <input type="file" name="documentacionTecnica" required>
+            <% } else { %>
+                <input type="file" name="documentacionTecnica" style="display: none;" required>
+                <br><a href="/<%= solicitud.documentacionTecnica %>" style="font-size: 18px; text-decoration: none; background-color: #fff; padding: 15px 2px; border-radius: 5px; color: blueviolet; text-align: center;" target="_blank">Ver Documentación Técnica</a><br><br>
+            <% } %>
+            <!--póliza de seguro, asistencia médica, documentaciontecnica, superficie y ubicacion-->
+            <button class="guardar" type="submit">Guardar Formulario</button>
+                    
+            <!--<input type="submit" value="Guardar">
+        </form>-->
+    </div>
+    </div>
+    <h2 style="text-align: center;">Si existe venta de alcohol, tramitar R.E.B.A. Luego de tener el certificado de habilitación.</h2>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Atención las 24 horas</h3>
+                <ul class="contact-list">
+                    <li>• Emergencias: 911</li>
+                    <li>• Bomberos: 100</li>
+                    <li>• Emergencias médicas: 107</li>
+                    <li>• Adicciones: 141</li>
+                    <li>• Violencia de género: 144</li>
+                    <li>• <a href="#" class="contact-link">Más teléfonos útiles</a></li>
+                </ul>
+            </div>
+        
+            <div class="footer-section">
+                <h3>Redes sociales</h3>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/?locale=es_LA"><i class="fa fa-facebook"></i></a>
+                    <a href="https://x.com/?lang=es"><i class="fa fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/"><i class="fa fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/"><i class="fa fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <hr class="divider">
+    
+        <div class="footer-bottom">
+            <img src="https://chivilcoy.gov.ar/wp-content/uploads/2023/02/logo-municipalidad-chivilcoy.png" alt="Logo Municipalidad de Chivilcoy" class="footer-logo">
+            <div class="footer-text">
+                <p>Municipalidad de Chivilcoy | 25 de Mayo N° 35 | Provincia de Buenos Aires | Argentina</p>
+                <p>Teléfonos: 0800-999-6864 / (02346) 430142 / 422422</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    const inputId = document.querySelector('input[name="id"]');
+    const inputPoliza = document.querySelector('input[name="poliza"]');
+    const inputAsistenciaMedica = document.querySelector('input[name="asistenciaMedica"]');
+    const inputDocumentacionTecnica = document.querySelector('input[name="documentacionTecnica"]');
+    const button = document.querySelector('button');
+
+    const tiposPermitidos = ['image/jpg', 'image/png', 'image/jpeg', 'application/pdf'];
+
+    button.addEventListener("click", async (event) => {
+        event.preventDefault();
+
+    /*    if (!inputPoliza.files[0]) {
+            alert('LA CARGA DE LA POLIZA DE SEGURO NO PUEDE ESTAR VACÍA');
+            return;
+        } else if (!tiposPermitidos.includes(inputPoliza.files[0].type)) {
+        alert("El archivo de la poliza debe ser JPG, PNG, JPEG o PDF");
+        document.querySelector('input[name="poliza"]').value = '';
+        return false;
+    }
+
+        if (!inputAsistenciaMedica.files[0]) {
+            alert('LA CARGA DEL DOCUMENTO DE ASISTENCIA MÉDICA NO PUEDE ESTAR VACÍA');
+            return;
+        } else if (!tiposPermitidos.includes(inputAsistenciaMedica.files[0].type)) {
+        alert("El archivo de la asistencia medica debe ser JPG, PNG, JPEG o PDF");
+        document.querySelector('input[name="AsistenciaMedica"]').value = '';
+        return false;
+    }
+
+        if (!inputDocumentacionTecnica.files[0]) {
+            alert('LA CARGA DE LA DOCUMENTACIÓN TÉCNICA NO PUEDE ESTAR VACÍA');
+            return;
+        } else if (!tiposPermitidos.includes(inputDocumentacionTecnica.files[0].type)) {
+        alert("El archivo de la documentacion tecnica debe ser JPG, PNG, JPEG o PDF");
+        document.querySelector('input[name="documentacionTecnica"]').value = '';
+        return false;
+    }*/
+
+
+        Swal.fire({
+                title: 'Formulario completado',
+                text: 'Espere su respuesta',
+                icon: 'success',
+                confirmButtonText: 'Aceptar'
+            }).then(async(result) => {
+                if (result.isConfirmed) {
+                    var fd = new FormData();
+                    fd.append('id', inputId.value);
+                    if (inputPoliza.files.length > 0 || 
+                        inputAsistenciaMedica.files.length > 0 || 
+                        inputDocumentacionTecnica.files.length > 0) {
+                        fd.append('poliza', inputPoliza.files[0]);
+                        fd.append('asistenciaMedica', inputAsistenciaMedica.files[0]);
+                        fd.append('documentacionTecnica', inputDocumentacionTecnica.files[0]);
+                        }
+                    const ajax = await fetch('/documentaciones', {
+                        method: 'POST',
+                        body: fd,
+                    });
+
+                    const resultado = await ajax.json();
+
+                    window.location.href = '/enviarSolicitud';
+                    
+                    if (resultado.error == 0) {
+                        location.href = "/segunSubro";
+                    }
+                }
+            });    
+    });
+
+
+    
+</script>

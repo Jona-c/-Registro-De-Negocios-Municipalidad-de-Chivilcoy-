@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+<%- include('../commons/head.ejs') %>
+<body>
+    <header>
+        <div class="contenedor">
+            <a href="https://chivilcoy.gov.ar/">
+                <img class="logo" src="https://chivilcoy.gov.ar/wp-content/uploads/2023/02/logo-municipalidad-chivilcoy.png" alt="">
+            </a>
+            
+            <div class="menu">
+                <a href="/">Nuestro Chivilcoy</a>
+                <a href="/">Equipo de Gobierno▾</a>
+                <a href="https://chivilcoy.gov.ar/hcd/">Concejo Deliberante</a>
+                <a href="https://chivilcoy.gov.ar/transparencia/">Transparencia</a>
+                <a href="/">Accesos▾</a>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <div class="mi_icono">
+            <a href="/" class="fa fa-long-arrow-left" aria-hidden="true"></a>
+        </div>
+    </div>
+    <div class="cuerpo-1">
+        <div class="bloque-1">
+            <a href="https://chivilcoy.gov.ar/">
+                <img src="https://app.chivilcoy.gov.ar/imagenes/logo_muni.png" alt="Logo Municipalidad de Chivilcoy">
+            </a>
+    <h4>Introduzca el código que se envió</h4>
+    <form class="introducirCodigo">
+        <input type="number" class="codigo" placeholder="XXXXXX" required>
+        <button class="guardar" type="submit">Verificar Código</button>
+    </form>
+</div>
+</div>
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>Atención las 24 horas</h3>
+            <ul class="contact-list">
+                <li>• Emergencias: 911</li>
+                <li>• Bomberos: 100</li>
+                <li>• Emergencias médicas: 107</li>
+                <li>• Adicciones: 141</li>
+                <li>• Violencia de género: 144</li>
+                <li>• <a href="#" class="contact-link">Más teléfonos útiles</a></li>
+            </ul>
+        </div>
+    
+        <div class="footer-section">
+            <h3>Redes sociales</h3>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/?locale=es_LA"><i class="fa fa-facebook"></i></a>
+                <a href="https://x.com/?lang=es"><i class="fa fa-twitter"></i></a>
+                <a href="https://www.instagram.com/"><i class="fa fa-instagram"></i></a>
+                <a href="https://www.youtube.com/"><i class="fa fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+    <hr class="divider">
+
+    <div class="footer-bottom">
+        <img src="https://chivilcoy.gov.ar/wp-content/uploads/2023/02/logo-municipalidad-chivilcoy.png" alt="Logo Municipalidad de Chivilcoy" class="footer-logo">
+        <div class="footer-text">
+            <p>Municipalidad de Chivilcoy | 25 de Mayo N° 35 | Provincia de Buenos Aires | Argentina</p>
+            <p>Teléfonos: 0800-999-6864 / (02346) 430142 / 422422</p>
+        </div>
+    </div>
+</footer>
+
+    <script>
+        document.querySelector('.introducirCodigo').addEventListener("submit", (x) => {
+            x.preventDefault();
+            const codigo = document.querySelector('.codigo').value;
+
+            fetch('/verificarCodigo', {
+                method: 'POST',
+                headers: {
+                    "Content-Type": 'application/json'
+                },
+                body: JSON.stringify ({
+                    codigo
+                })
+            })
+            .then ( (response) => response.json())
+            .then ( (respuestaDatos) => {
+                if ( respuestaDatos.ok ) {
+                    window.location.href = '/cambiarPassword'
+                } else {
+                    alert( respuestaDatos.message )
+                }
+
+            })
+        })
+    </script>
+</body>
+</html>

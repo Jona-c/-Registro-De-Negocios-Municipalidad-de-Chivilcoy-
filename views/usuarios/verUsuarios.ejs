@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <%- include('../commons/head.ejs') %>
+
+    <body>
+        <header>
+            <div class="contenedor">
+                <a href="https://chivilcoy.gov.ar/">
+                    <img class="logo" src="https://chivilcoy.gov.ar/wp-content/uploads/2023/02/logo-municipalidad-chivilcoy.png" alt="">
+                </a>
+                
+                <div class="menu">
+                    <a href="/">Nuestro Chivilcoy</a>
+                    <a href="/">Equipo de Gobierno▾</a>
+                    <a href="https://chivilcoy.gov.ar/hcd/">Concejo Deliberante</a>
+                    <a href="https://chivilcoy.gov.ar/transparencia/">Transparencia</a>
+                    <a href="/">Accesos▾</a>
+                </div>
+            </div>
+        </header>
+        <div class="container">
+            <div class="mi_icono">
+                <a href="http://localhost:3000/admin" class="fa fa-long-arrow-left" aria-hidden="true"></a>
+            </div>
+            <div class="cerrarSesion"><a href="/logout">Cerrar Sesión</a></div>
+        </div>
+        <div class="cuerpo">
+            
+            
+            <table class="bloque">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>DNI</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Email</th>
+                        <th>Contraseña</th>
+                        <th>Opciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% usuarios.forEach((user) => { %>
+                        <tr>
+                            <td><%- user.id %></td>
+                            <td><%- user.dni %></td>
+                            <td><%- user.nombre %></td>
+                            <td><%- user.apellido %></td>
+                            <td><%- user.email %></td>
+                            <td><%- user.password %></td>
+                            <td>
+                                <div class="iconos">
+                                    <a href="/usuario/<%- user.id %>" class="fa fa-pencil icono-editar" aria-hidden="true"></a>
+                                </div>
+                                <div class="iconos" onclick="eliminarUsuario(<%- user.id %>)">
+                                    <a class="fa fa-trash-o icono-eliminar" aria-hidden="true"></a>
+                                </div>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+        <div class="enlaces">
+            <a href="/usuario/0" class="crear">Crear Usuario</a>
+        </div>
+
+        <script>
+            async function eliminarUsuario(id) {
+                const result = await fetch(`/usuario/${id}/eliminar`, {
+                    method: 'delete',
+                });
+
+                const data = await result.json();
+
+                if(data.success == true){
+                    location.reload();
+                }
+            }
+        </script>
+    </body>
+</html>

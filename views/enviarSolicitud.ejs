@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../public/css/enviarSolicitud.css">
+    <link rel="stylesheet" href="../public/css/header-footer-cerrar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Municipalidad de Chivilcoy solicitud</title>
+</head>
+
+<body>
+    <header>
+        <div class="contenedor">
+            <a href="https://chivilcoy.gov.ar/">
+                <img class="logo" src="https://chivilcoy.gov.ar/wp-content/uploads/2023/02/logo-municipalidad-chivilcoy.png" alt="">
+            </a>
+            
+            <div class="menu">
+                <a href="/">Nuestro Chivilcoy</a>
+                <a href="/">Equipo de Gobierno▾</a>
+                <a href="https://chivilcoy.gov.ar/hcd/">Concejo Deliberante</a>
+                <a href="https://chivilcoy.gov.ar/transparencia/">Transparencia</a>
+                <a href="/">Accesos▾</a>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <div class="mi_icono">
+            <a href="http://localhost:3000" class="fa fa-long-arrow-left" aria-hidden="true"></a>
+        </div>
+        <div class="cerrarSesion"><a href="/logout">Cerrar Sesión</a></div>
+    </div>
+    <h3 class="periodo" style="width: 80%; text-align: center; color: #01411d; margin: auto;">SE ESTABLECE UN PLAZO DE 60 DÍAS PARA FINALIZAR EL EXPEDIENTE, PRORROGABLES POR DOS PERIODOS.<br>
+        CASO CONTRARIO SE PROCEDERA A LA CADUCIDAD DEL MISMO (Art. 29 Ordenanza 8595/16)</h3>
+    <div class="cuerpo">
+        <div class="bloque">
+            <h3><%= nombre %> <%= apellido %></h3>
+            
+            <% if (estadoZonificacion === 'pendiente') { %>
+                <% if (ultimaSolicitud.completo == 0) { %>
+                <div class="contenedor">
+                    <p>Primer Etapa:</p>
+                    <i class="fa fa-question-circle" aria-hidden="true"></i>
+                </div>
+                <div class="cartel oculto">
+                    <p>En la primer etapa, el solicitante debe indicar si es un trámite de habilitación o renovación y 
+                        completar los datos requeridos de zonificación.
+                        En él deberá incluir información acerca del Locador y Locatario, datos del inmueble y rubro de la actividad a realizar y 
+                        adjuntar una copia del Dni, comprobante de propiedad, una copia del estatuto y una constancia de Afip e ingresos brutos.</p>
+                </div>
+                <div class="secciones" style="box-shadow: 0px 0px 10px grey;">
+                    <p>Zonificación</p>
+                    <a href="/zonificacion/<%= ultimaSolicitud.id %>" class="entrar">Entrar</a>
+                </div><% } else { %>
+                <div class="contenedor">
+                    <h4>Primer Etapa: PENDIENTE</h4>
+                    <i class="fa fa-question-circle" aria-hidden="true"></i>
+                </div>
+                <div class="cartel oculto">
+                    <p>En la primer etapa, el solicitante debe indicar si es un trámite de habilitación o renovación y 
+                        completar los datos requeridos de zonificación.
+                        En él deberá incluir información acerca del Locador y Locatario, datos del inmueble y rubro de la actividad a realizar y 
+                        adjuntar una copia del Dni, comprobante de propiedad, una copia del estatuto y una constancia de Afip e ingresos brutos.</p>
+                </div>
+                    <div class="secciones" style="background-color: lightgrey; pointer-events: none;">
+                        <p>Zonificación</p>
+                        <a class="entrar" style="color: #c2c2c2; background-color: #e97c00; border: 1px solid grey;">En espera</a>
+                    </div><% } %>
+                <div class="contenedor">
+                    <p>Segunda Etapa:</p>
+                    <i class="fa fa-question-circle" aria-hidden="true"></i>
+                </div>
+                <div class="cartel oculto">
+                    <p>En la segunda estapa deberán adjuntarse los planos e informes electricos, el plano de gas, el plano municipal, electricos,
+                        el plano de evacuación, las cargas de matafuegos, los metros a habilitar y las diferentes medidas de seguridad como matafuegos,
+                        luces de emergencia, térmicas y disyuntores.
+                    </p>
+                </div>
+                <div class="secciones" style="background-color: lightgrey; pointer-events: none;">
+                    <p>Documentación Aprobada</p>
+                    <a class="entrar" style="color: #000; background-color: grey; border: 1px solid grey;">Acceso bloqueado</a>
+                </div>
+                <div class="contenedor">
+                    <p>Tercer Etapa:</p>
+                    <i class="fa fa-question-circle" aria-hidden="true"></i>
+                </div>
+                <div class="cartel oculto">
+                    <p>En la tercer etapa, el solicitador deberá cargar la póliza de seguro, la asistencia médica y toda la
+                        documentación técnica.
+                    </p>
+                </div>
+                <div class="secciones" style="background-color: lightgrey; pointer-events: none;">
+                    <p>Según Rubro</p>
+                    <a class="entrar" style="color: #000; background-color: grey; border: 1px solid grey;">Acceso bloqueado</a>
+                </div>
+            <% } else if (estadoZonificacion === 'aprobado') { %>
+                <% if (estadoSolicitudes === 'pendiente') { %>
+                    <div class="contenedor">
+                        <h4>Primer Etapa: APROBADO</h4>
+                        <i class="fa fa-question-circle" aria-hidden="true"></i>
+                    </div>
+                    <div class="cartel oculto">
+                        <p>En la primer etapa, el solicitante debe indicar si es un trámite de habilitación o renovación y 
+                            completar los datos requeridos de zonificación.
+                            En él deberá incluir información acerca del Locador y Locatario, datos del inmueble y rubro de la actividad a realizar y 
+                            adjuntar una copia del Dni, comprobante de propiedad, una copia del estatuto y una constancia de Afip e ingresos brutos.</p>
+                    </div>
+                    <div class="secciones" style="background-color: lightgrey; pointer-events: none;">
+                        <p>Zonificación</p>
+                        <a class="entrar" style="color: #c2c2c2; border: 1px solid grey;">Aprobado</a>
+                    </div>
+                    <% if (ultimaSolicitudS.completo == 0) { %>
+                    <div class="contenedor">
+                        <p>Segunda Etapa:</p>
+                        <i class="fa fa-question-circle" aria-hidden="true"></i>
+                    </div>
+                    <div class="cartel oculto">
+                        <p>En la segunda estapa deberán adjuntarse los planos e informes electricos, el plano de gas, el plano municipal, electricos,
+                            el plano de evacuación, las cargas de matafuegos, los metros a habilitar y las diferentes medidas de seguridad como matafuegos,
+                            luces de emergencia, térmicas y disyuntores.
+                        </p>
+                    </div>
+                    <div class="secciones" style="box-shadow: 0px 0px 10px grey;">
+                        <p>Documentación Aprobada</p>
+                        <a href="/solicitud/<%= ultimaSolicitudS.id %>" class="entrar">Entrar</a>
+                    </div><% } else { %>
+                    <div class="contenedor">
+                        <h4>Segunda Etapa: PENDIENTE</h4>
+                        <i class="fa fa-question-circle" aria-hidden="true"></i>
+                    </div>
+                    <div class="cartel oculto">
+                        <p>En la segunda estapa deberán adjuntarse los planos e informes electricos, el plano de gas, el plano municipal, electricos,
+                            el plano de evacuación, las cargas de matafuegos, los metros a habilitar y las diferentes medidas de seguridad como matafuegos,
+                            luces de emergencia, térmicas y disyuntores.
+                        </p>
+                    </div>
+                    <div class="secciones" style="background-color: lightgrey; pointer-events: none;">
+                        <p>Documentación Aprobada</p>
+                        <a class="entrar" style="color: #c2c2c2; background-color: #e97c00; border: 1px solid grey;">En espera</a>
+                    </div><% } %>
+                    <div class="contenedor">
+                        <p>Tercer Etapa:</p>
+                        <i class="fa fa-question-circle" aria-hidden="true"></i>
+                    </div>
+                    <div class="cartel oculto">
+                        <p>En la tercer etapa, el solicitador deberá cargar la póliza de seguro, la asistencia médica y toda la
+                            documentación técnica.
+                        </p>
+                    </div>
+                    <div class="secciones" style="background-color: lightgrey; pointer-events: none;">
+                        <p>Según Rubro</p>
+                        <a class="entrar" style="color: #000; background-color: grey; border: 1px solid grey;">Acceso bloqueado</a>
+                    </div>
+                <% } else if (estadoSolicitudes === 'aprobado') { %>
+                    <% if (estadoSegunRubro === 'pendiente') { %>
+                    <div class="contenedor">
+                        <h4>Primer Etapa: APROBADO</h4>
+                        <i class="fa fa-question-circle" aria-hidden="true"></i>
+                    </div>
+                    <div class="cartel oculto">
+                        <p>En la primer etapa, el solicitante debe indicar si es un trámite de habilitación o renovación y 
+                            completar los datos requeridos de zonificación.
+                            En él deberá incluir información acerca del Locador y Locatario, datos del inmueble y rubro de la actividad a realizar y 
+                            adjuntar una copia del Dni, comprobante de propiedad, una copia del estatuto y una constancia de Afip e ingresos brutos.</p>
+                    </div>
+                        <div class="secciones" style="background-color: lightgrey; pointer-events: none;">
+                            <p>Zonificación</p>
+                            <a class="entrar" style="color: #c2c2c2; border: 1px solid grey;">Aprobado</a>
+                        </div>
+                        <div class="contenedor">
+                            <h4>Segunda Etapa: APROBADO</h4>
+                            <i class="fa fa-question-circle" aria-hidden="true"></i>
+                        </div>
+                        <div class="cartel oculto">
+                            <p>En la segunda estapa deberán adjuntarse los planos e informes electricos, el plano de gas, el plano municipal, electricos,
+                                el plano de evacuación, las cargas de matafuegos, los metros a habilitar y las diferentes medidas de seguridad como matafuegos,
+                                luces de emergencia, térmicas y disyuntores.
+                            </p>
+                        </div>
+                        <div class="secciones" style="background-color: lightgrey; pointer-events: none;">
+                            <p>Documentación Aprobada</p>
+                            <a class="entrar" style="color: #c2c2c2; border: 1px solid grey;">Aprobado</a>
+                        </div>
+                        <% if (ultimaSolicitudSR.completo == 0) { %>
+                            <div class="contenedor">
+                                <p>Tercer Etapa:</p>
+                                <i class="fa fa-question-circle" aria-hidden="true"></i>
+                            </div>
+                            <div class="cartel oculto">
+                                <p>En la tercer etapa, el solicitador deberá cargar la póliza de seguro, la asistencia médica y toda la
+                                    documentación técnica.
+                                </p>
+                            </div>
+                        <div class="secciones" style="box-shadow: 0px 0px 10px grey;">
+                            <p>Según Rubro</p>
+                            <a href="/documentacion/<%= ultimaSolicitudSR.id %>" class="entrar">Entrar</a>
+                        </div><% } else { %>
+                            <div class="contenedor">
+                                <h4>Tercer Etapa: PENDIENTE</h4>
+                                <i class="fa fa-question-circle" aria-hidden="true"></i>
+                            </div>
+                            <div class="cartel oculto">
+                                <p>En la tercer etapa, el solicitador deberá cargar la póliza de seguro, la asistencia médica y toda la
+                                    documentación técnica.
+                                </p>
+                            </div>
+                            <div class="secciones" style="background-color: lightgrey; pointer-events: none;">
+                                <p>Según Rubro</p>
+                                <a class="entrar" style="color: #c2c2c2; background-color: #e97c00; border: 1px solid grey;">En espera</a>
+                            </div><% } %>
+                    <% } else if (estadoSegunRubro === 'aprobado') { %>
+                        <h1>FELICITACIONES</h1>
+                        <p> Acérquese a la Municipalidad para concluir la habilitación.</p>
+                        <!--<h4>Primer Etapa: APROBADO</h4>
+                        <div class="secciones" style="background-color: lightgrey; pointer-events: none;">
+                            <p>Zonificación</p>
+                            <a class="entrar" style="color: #c2c2c2;">Aprobado</a>
+                        </div>
+                        <h4>Segunda Etapa: APROBADO</h4>
+                        <div class="secciones" style="background-color: lightgrey; pointer-events: none;">
+                            <p>Documentación Aprobada</p>
+                            <a class="entrar" style="color: #c2c2c2;">Aprobado</a>
+                        </div>
+                        <h4>Tercer Etapa: APROBADO</h4>
+                        <div class="secciones" style="background-color: lightgrey; pointer-events: none;">
+                            <p>Según Rubro</p>
+                            <a class="entrar" style="color: #c2c2c2;">Aprobado</a>
+                        </div>-->
+                    <% } else if (estadoSegunRubro === 'desaprobado') { %>
+                        <div class="contenedor">
+                            <h4>Primer Etapa: APROBADO</h4>
+                            <i class="fa fa-question-circle" aria-hidden="true"></i>
+                        </div>
+                        <div class="cartel oculto">
+                            <p>En la primer etapa, el solicitante debe indicar si es un trámite de habilitación o renovación y 
+                                completar los datos requeridos de zonificación.
+                                En él deberá incluir información acerca del Locador y Locatario, datos del inmueble y rubro de la actividad a realizar y 
+                                adjuntar una copia del Dni, comprobante de propiedad, una copia del estatuto y una constancia de Afip e ingresos brutos.</p>
+                        </div>
+                        <div class="secciones" style="background-color: lightgrey; pointer-events: none;">
+                            <p>Zonificación</p>
+                            <a class="entrar" style="color: #c2c2c2; border: 1px solid grey;">Aprobado</a>
+                        </div>
+                        <div class="contenedor">
+                            <h4>Segunda Etapa: APROBADO</h4>
+                            <i class="fa fa-question-circle" aria-hidden="true"></i>
+                        </div>
+                        <div class="cartel oculto">
+                            <p>En la segunda estapa deberán adjuntarse los planos e informes electricos, el plano de gas, el plano municipal, electricos,
+                                el plano de evacuación, las cargas de matafuegos, los metros a habilitar y las diferentes medidas de seguridad como matafuegos,
+                                luces de emergencia, térmicas y disyuntores.
+                            </p>
+                        </div>
+                        <div class="secciones" style="background-color: lightgrey; pointer-events: none;">
+                            <p>Documentación Aprobada</p>
+                            <a class="entrar" style="color: #c2c2c2; border: 1px solid grey;">Aprobado</a>
+                        </div>
+                        <div class="contenedor">
+                            <h4>Tercer Etapa: DESAPROBADO</h4>
+                            <i class="fa fa-question-circle" aria-hidden="true"></i>
+                        </div>
+                        <div class="cartel oculto">
+                            <p>En la tercer etapa, el solicitador deberá cargar la póliza de seguro, la asistencia médica y toda la
+                                documentación técnica.
+                            </p>
+                        </div>
+                        <div class="secciones" style="box-shadow: 0px 0px 10px grey;">
+                            <p>Según Rubro</p>
+                            <a href="/documentacion/<%= ultimaSolicitudSR.id %>" class="entrar" style="background-color:#9e0000">Modificar</a>
+                        </div>
+                    <% } %> 
+                <% } else if (estadoSolicitudes === 'desaprobado') { %>
+                    <div class="contenedor">
+                        <h4>Primer Etapa: APROBADO</h4>
+                        <i class="fa fa-question-circle" aria-hidden="true"></i>
+                    </div>
+                    <div class="cartel oculto">
+                        <p>En la primer etapa, el solicitante debe indicar si es un trámite de habilitación o renovación y 
+                                completar los datos requeridos de zonificación.
+                                En él deberá incluir información acerca del Locador y Locatario, datos del inmueble y rubro de la actividad a realizar y 
+                                adjuntar una copia del Dni, comprobante de propiedad, una copia del estatuto y una constancia de Afip e ingresos brutos.</p>
+                    </div>
+                    <div class="secciones" style="background-color: lightgrey; pointer-events: none;">
+                        <p>Zonificación</p>
+                        <a class="entrar" style="color: #c2c2c2; border: 1px solid grey;">Aprobado</a>
+                    </div>
+                    <div class="contenedor">
+                        <h4>Segunda Etapa: DESAPROBADO</h4>
+                        <i class="fa fa-question-circle" aria-hidden="true"></i>
+                    </div>
+                    <div class="cartel oculto">
+                        <p>En la segunda estapa deberán adjuntarse los planos e informes electricos, el plano de gas, el plano municipal, electricos,
+                            el plano de evacuación, las cargas de matafuegos, los metros a habilitar y las diferentes medidas de seguridad como matafuegos,
+                            luces de emergencia, térmicas y disyuntores.
+                        </p>
+                    </div>
+                    <div class="secciones" style="box-shadow: 0px 0px 10px grey;">
+                        <p>Documentación Aprobada</p>
+                        <a href="/solicitud/<%= ultimaSolicitudS.id %>" class="entrar" style="background-color:#9e0000">Modificar</a>
+                    </div>
+                    <div class="contenedor">
+                        <p>Tercer Etapa:</p>
+                        <i class="fa fa-question-circle" aria-hidden="true"></i>
+                    </div>
+                    <div class="cartel oculto">
+                        <p>En la tercer etapa, el solicitador deberá cargar la póliza de seguro, la asistencia médica y toda la
+                            documentación técnica.
+                        </p>
+                    </div>
+                    <div class="secciones" style="background-color: lightgrey; pointer-events: none;">
+                        <p>Según Rubro</p>
+                        <a class="entrar" style="color: #000; background-color: grey; border: 1px solid grey;">Acceso bloqueado</a>
+                    </div>
+                <% } %>
+            <% } else if (estadoZonificacion === 'desaprobado') { %>
+                    <div class="contenedor">
+                        <h4>Primer Etapa: DESAPROBADO</h4>
+                        <i class="fa fa-question-circle" aria-hidden="true"></i>
+                    </div>
+                    <div class="cartel oculto">
+                        <p>En la primer etapa, el solicitante debe indicar si es un trámite de habilitación o renovación y 
+                                completar los datos requeridos de zonificación.
+                                En él deberá incluir información acerca del Locador y Locatario, datos del inmueble y rubro de la actividad a realizar y 
+                                adjuntar una copia del Dni, comprobante de propiedad, una copia del estatuto y una constancia de Afip e ingresos brutos.</p>
+                    </div>
+                <div class="secciones" style="box-shadow: 0px 0px 10px grey;">
+                    <p>Zonificación</p>
+                    <a href="/zonificacion/<%= ultimaSolicitud.id %>" class="entrar" style="background-color:#9e0000">Modificar</a>
+                </div>
+                <div class="contenedor">
+                    <p>Segunda Etapa:</p>
+                    <i class="fa fa-question-circle" aria-hidden="true"></i>
+                </div>
+                <div class="cartel oculto">
+                    <p>En la segunda estapa deberán adjuntarse los planos e informes electricos, el plano de gas, el plano municipal, electricos,
+                        el plano de evacuación, las cargas de matafuegos, los metros a habilitar y las diferentes medidas de seguridad como matafuegos,
+                        luces de emergencia, térmicas y disyuntores.
+                    </p>
+                </div>
+                <div class="secciones" style="background-color: lightgrey; pointer-events: none;">
+                    <p>Documentación Aprobada</p>
+                    <a class="entrar" style="color: #000; background-color: grey; border: 1px solid grey;">Acceso bloqueado</a>
+                </div>
+                <div class="contenedor">
+                    <p>Tercer Etapa:</p>
+                    <i class="fa fa-question-circle" aria-hidden="true"></i>
+                </div>
+                <div class="cartel oculto">
+                    <p>En la tercer etapa, el solicitador deberá cargar la póliza de seguro, la asistencia médica y toda la
+                        documentación técnica.
+                    </p>
+                </div>
+                <div class="secciones" style="background-color: lightgrey; pointer-events: none;">
+                    <p>Según Rubro</p>
+                    <a class="entrar" style="color: #000; background-color: grey; border: 1px solid grey;">Acceso bloqueado</a>
+                </div>
+            <% } %>
+
+
+            
+            <br>
+            <a href="https://chivilcoy.gov.ar/">
+                <img src="https://app.chivilcoy.gov.ar/imagenes/logo_muni.png">
+            </a>
+        </div>
+    </div>
+
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Atención las 24 horas</h3>
+                <ul class="contact-list">
+                    <li>• Emergencias: 911</li>
+                    <li>• Bomberos: 100</li>
+                    <li>• Emergencias médicas: 107</li>
+                    <li>• Adicciones: 141</li>
+                    <li>• Violencia de género: 144</li>
+                    <li>• <a href="#" class="contact-link">Más teléfonos útiles</a></li>
+                </ul>
+            </div>
+        
+            <div class="footer-section">
+                <h3>Redes sociales</h3>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/?locale=es_LA"><i class="fa fa-facebook"></i></a>
+                    <a href="https://x.com/?lang=es"><i class="fa fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/"><i class="fa fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/"><i class="fa fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <hr class="divider">
+    
+        <div class="footer-bottom">
+            <img src="https://chivilcoy.gov.ar/wp-content/uploads/2023/02/logo-municipalidad-chivilcoy.png" alt="Logo Municipalidad de Chivilcoy" class="footer-logo">
+            <div class="footer-text">
+                <p>Municipalidad de Chivilcoy | 25 de Mayo N° 35 | Provincia de Buenos Aires | Argentina</p>
+                <p>Teléfonos: 0800-999-6864 / (02346) 430142 / 422422</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const preguntaAyuda = document.querySelectorAll(".fa-question-circle");
+    
+        preguntaAyuda.forEach(function (ayuda) {
+        ayuda.addEventListener("click", function () {
+            const cartel = ayuda.closest('.contenedor').nextElementSibling;
+            cartel.classList.toggle("oculto");
+            console.log("click");
+        });
+    });
+    </script>
+</body>
+</html>

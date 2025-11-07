@@ -1,0 +1,51 @@
+body {
+    background-image: url('../Imagenes/Admin.png');
+}
+
+/*---------------------------HEADER---------------------------*/
+
+/*---------------------------BODY---------------------------*/
+
+.cuerpo {
+    width: 80%;
+    background-color: #ffffffab;
+    margin: 10px auto 50px auto;
+    border-radius: 10px;
+}
+
+table {
+    margin: 20px auto;
+    width: 80%;
+    border-collapse: collapse;
+    background-color: #fff;
+    border-radius: 5px;
+}
+
+table th, table td {
+    padding: 15px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+button {
+    margin: 20px auto;
+    background-color: #098c42;
+    border: 1px solid #098c42;
+    font-size: 17px;
+    padding: 8px 18px;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+    display: block;
+}
+
+.bloque .finalizar {
+    display: block;
+    padding-bottom: 60px;
+    margin: 30px auto;
+}
+
+button a {
+    color: #fff;
+    text-decoration: none;
+}

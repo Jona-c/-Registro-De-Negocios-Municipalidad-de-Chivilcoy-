@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include('../commons/headZonificacion.ejs') %>
+
+    <body>
+        <header>
+            <div class="contenedor">
+                <a href="https://chivilcoy.gov.ar/">
+                    <img class="logo" src="https://chivilcoy.gov.ar/wp-content/uploads/2023/02/logo-municipalidad-chivilcoy.png" alt="">
+                </a>
+                
+                <div class="menu">
+                    <a href="/">Nuestro Chivilcoy</a>
+                    <a href="/">Equipo de Gobierno▾</a>
+                    <a href="https://chivilcoy.gov.ar/hcd/">Concejo Deliberante</a>
+                    <a href="https://chivilcoy.gov.ar/transparencia/">Transparencia</a>
+                    <a href="/">Accesos▾</a>
+                </div>
+            </div>
+        </header>
+        <div class="container">
+            <div class="mi_icono">
+                <a href="/enviarSolicitud" class="fa fa-long-arrow-left" aria-hidden="true"></a>
+            </div>
+            <div class="cerrarSesion"><a href="/logout">Cerrar Sesión</a></div>
+        </div>
+
+        <div class="cuerpo">
+            <div action="/zonificacion" method="POST" enctype="multipart/form-data">
+
+
+                <div class="bloque paso <%= zonif.paso == 0 ? '' : 'dn' %>" data-paso="0">
+
+                    <input type="hidden" name="id" value="<%- zonif.id %>">
+
+
+                    <div class="tarjeta datos_locatario">
+                        <h2>Oficina de Habilitaciones de Actividades Económicas</h2>
+
+
+                            <div class="contenedor">
+                                <h2>DATOS PROPIETARIO INMUEBLE (LOCADOR) </h2>
+                                <i class="fa fa-question-circle" aria-hidden="true"></i>
+                            </div>
+                            <div class="cartel oculto">
+                                <p>El LOCADOR es aquella persona o entidad que otorga <br>
+                                    o concede el uso de un bien, usualmente un inmueble,<br> 
+                                    a otra persona (LOCATARIO) a cambio de un pago. <br> 
+                                    En otras palabras, el locador es el propietario que <br> 
+                                    alquila su propiedad.</p>
+                            </div>
+                            <label for="nombre">NOMBRE Y APELLIDO</label>
+                            <input type="text" id="nombre" name="nombre_apellido_locador"
+                                value="<%- zonif.nombre_apellido_locador %>"
+                                placeholder="Ingrese nombre y apellido del propietario del inmueble..." required
+                                minlength="3">
+
+                            <label for="dni">DNI</label>
+                            <input type="number" id="dni" name="dni_locador" value="<%- zonif.dni_locador %>"
+                                placeholder="Ingrese número del dni..." required>
+
+                            <label for="domicilio">DOMICILIO</label>
+                            <input type="text" id="domicilio" name="domicilio_locador"
+                                value="<%- zonif.domicilio_locador %>"
+                                placeholder="Domicilio del propietario del inmueble..." required>
+
+                            <label for="telefono">TELÉFONO</label>
+                            <input type="number" id="telefono" name="telefono_locador" value="<%- zonif.telefono_locador %>"
+                                placeholder="Ingrese número telefónico del propietario..." required>
+                    
+                        <div class="contenedor">
+                            <h2>DATOS DEL LOCATARIO </h2>
+                            <i class="fa fa-question-circle" aria-hidden="true"></i>
+                        </div>
+                        <div class="cartel oculto">
+                            <p> El LOCATARIO es la persona o entidad que alquila <br>
+                                un bien (como una casa, apartamento o local comercial) <br> 
+                                de un arrendador o propietario. <br> 
+                                El locatario tiene derechos y obligaciones definidos <br> 
+                                en un contrato de alquiler, tales como la duración del contrato,<br>
+                                el monto del alquiler y el uso permitido del inmueble.</p>
+                        </div>
+
+                        <label for="nombre">NOMBRE Y APELLIDO</label>
+                        <input type="text" id="nombre_locatario" name="nombre_apellido_locatario"
+                            value="<%- zonif.nombre_apellido_locatario %>"
+                            placeholder="Ingese nombre y apellido del locatario..." required minlength="3">
+
+                        <label for="dni">DNI</label>
+                        <input type="number" id="dni_locatario" name="dni_locatario" value="<%- zonif.dni_locatario %>"
+                            placeholder="Ingrese número del dni..." required>
+
+                        <label for="cuit">CUIT</label>
+                        <input type="number" id="cuit" name="cuit_locatario" value="<%- zonif.cuit_locatario %>"
+                            placeholder="Ingrese número de Cuit del locatario..." required>
+
+                        <label for="domicilio">DOMICILIO</label>
+                        <input type="text" id="domicilio_locatario" name="domicilio_locatario"
+                            value="<%- zonif.domicilio_locatario %>" placeholder="Domicilio del locatario..." required>
+
+                        <label for="telefono">TELÉFONO</label>
+                        <input type="number" id="telefono_locatario" name="telefono_locatario"
+                            value="<%- zonif.telefono_locatario %>"
+                            placeholder="Ingrese número de telefono del locatario..." required>
+                    </div>
+                </div>
+
+                <div class="bloque paso <%= zonif.paso == 1 ? '' : 'dn' %>" data-paso="1">
+                        <div class="contenedor">
+                            <h2>DATOS DEL INMUEBLE </h2>
+                            <i class="fa fa-question-circle" aria-hidden="true"></i>
+                        </div>
+                        <div class="cartel oculto">
+                            <p>Los datos de un inmueble incluyen información acerca de <br>
+                                la ubicación, dirección, tipo de inmueble (casa, apartamento, <br>
+                                local, terreno, etc). <br>
+                                Estos datos son esenciales para realizar transacciones relacionadas <br> 
+                                con bienes raíces, así como para evaluar el valor y la <br>
+                                utilidad de un inmueble.</p>
+                        </div>
+
+                        <div class="contenedor">
+                            <label for="direccion">DIRECCIÓN</label>
+                            <i class="fa fa-question-circle" aria-hidden="true"></i>
+                        </div>
+                        <div class="cartel oculto">
+                            <p>Es la ubicación específica del inmueble. incluye <br>
+                                el nombre de la calle y el número.</p>
+                        </div>
+                        <input type="text" id="direccion_inmueble" name="direccion_inmueble"
+                            value="<%- zonif.direccion_inmueble %>" placeholder="Dirección del inmueble" required>
+
+
+                        <div class="contenedor">
+                            <label for="datos_catastrales">DATOS CATASTRALES</label>
+                            <i class="fa fa-question-circle" aria-hidden="true"></i>
+                        </div>
+                        <div class="cartel oculto">
+                            <p>Se refieren a la información registrada en el catastro <br> 
+                                que es un registro administrativo que contiene la descripción <br>
+                                detallada de los bienes inmuebles, su ubicación, superficie, <br>
+                                linderos y valores. Esta información es utilizada para la <br>
+                                gestión tributaria y la planificación urbana..</p>
+                        </div>
+                        <input type="text" id="datos_catastrales" name="datos_catastrales"
+                            value="<%- zonif.datos_catastrales %>" placeholder="--" required>
+
+
+                        <div class="contenedor">
+                            <label for="circ">CIRC</label>
+                            <i class="fa fa-question-circle" aria-hidden="true"></i>
+                        </div>            
+                        <div class="cartel oculto">
+                            <p>CIRCUNSCRIPCIÓN - Es una división territorial utilizada <br>
+                                por las autoridades catastrales para organizar y clasificar <br>
+                                los inmuebles. <br>
+                                Cada circunscripción abarca una zona específica dentro de un <br>
+                                municipio, y se utiliza para facilitar la identificación de propiedades.</p>
+                        </div>
+                        <input type="text" id="circ" name="circ" value="<%- zonif.circ %>" placeholder="--" required>
+
+
+
+                    <div class="contenedor">
+                        <label for="sec">SEC</label>
+                        <i class="fa fa-question-circle" aria-hidden="true"></i>
+                    </div>
+                        
+                    <div class="cartel oculto">
+                        <p>SECCIÓN - Es una subdivisión dentro de una circunscripción. <br>
+                            Las secciones permiten un mayor nivel de detalle en el catastro<br>
+                            separando áreas específicas dentro de una misma circunscripción. <br>
+                            Ayuda a localizar inmuebles de manera más precisa.</p>
+                    </div>
+                    <input type="text" id="sec" name="sec" value="<%- zonif.sec %>" placeholder="--" required>
+
+
+                    <div class="contenedor">
+                        <label for="mzna">MANZANA</label>
+                        <i class="fa fa-question-circle" aria-hidden="true"></i>
+                    </div>
+                    <div class="cartel oculto">
+                        <p>MANZANA - Es un bloque de edificios delimitado por <br>
+                            calles en una zona urbana. Cada manzana agrupa varias <br>
+                            parcelas y permite identificar una área específica de desarrollo urbano.</p>
+                    </div>
+                    <input type="text" id="mzna" name="mzna" value="<%- zonif.mzna %>" placeholder="--" required>
+
+
+                    <div class="contenedor">
+                        <label for="parcela">PARCELA</label>
+                        <i class="fa fa-question-circle" aria-hidden="true"></i>
+                    </div>
+                    <div class="cartel oculto">
+                        <p>PARCELA - Es la unidad más pequeña en el registro catastral.<br>  
+                            Se refiere a la porción de terreno que puede ser objeto de propiedad. <br> 
+                            Cada parcela tiene un número único que la identifica dentro de su <br> 
+                            manzana y sección, y puede ser utilizada para diferentes fines<br>  
+                            (residencial, comercial, agrícola, etc.).</p>
+                    </div>
+                    <input type="text" id="parcela" name="parcela" value="<%- zonif.parcela %>" placeholder="--" required>
+
+
+            
+                    <h2>COMERCIO</h2>
+                    
+                        <label for="rubro">RUBRO</label>
+
+                        <select id="rubro" name="rubro">
+                            <% rubros.forEach( (arubro) => { %>
+                                <option <%- (arubro.id == zonif.id_rubro) ? 'selected' : '' %> value="<%- arubro.id %>"> <%- arubro.nombre_rubro %> </option>
+                            <% }) %>
+                        </select>
+
+                        <label for="descripcion">DESCRIPCIÓN</label>
+                        <input type="text" id="descripcion" name="descripcion" value="<%- zonif.descripcion %>"
+                            placeholder="Descripción del comercio..." required>
+
+                
+                </div>
+
+                <div class="bloque paso <%= zonif.paso == 2 ? '' : 'dn' %>" data-paso="2">
+                    <label style="font-size: 20px;" for="copiaDNI">Copia del DNI de frente y atrás</label>
+                    <% if (!zonif.copiaDNI) { %>
+                        <input type="file" name="copiaDNI" required />
+                    <% } else { %>
+                        <br><a href="/<%= zonif.copiaDNI %>" style="font-size: 18px; text-decoration: none; background-color: #fff; padding: 15px 2px; border-radius: 5px; color: blueviolet; text-align: center;" target="_blank">Ver copia del DNI</a><br><br>
+                    <% } %>
+                    
+                    <label style="font-size: 20px;" for="comprobantePropiedad">Comprobante de propiedad</label>
+                    <% if (!zonif.comprobantePropiedad) { %>
+                        <input type="file" name="comprobantePropiedad" required />
+                    <% } else { %>
+                        <br><a href="/<%= zonif.comprobantePropiedad %>" style="font-size: 18px; text-decoration: none; background-color: #fff; padding: 15px 2px; border-radius: 5px; color: blueviolet; text-align: center;"  target="_blank">Ver comprobante de propiedad</a><br><br>
+                    <% } %>
+                    
+                    <label style="font-size: 20px;" for="copiaEstatuto">Copia de estatuto</label>
+                    <% if (!zonif.copiaEstatuto) { %>
+                        <input type="file" name="copiaEstatuto" required />
+                    <% } else { %>
+                        <br><a href="/<%= zonif.copiaEstatuto %>" style="font-size: 18px; text-decoration: none; background-color: #fff; padding: 15px 2px; border-radius: 5px; color: blueviolet; text-align: center;"  style="font-size: 18px; text-decoration: none; background-color: #fff; padding: 15px 2px; border-radius: 5px; color: blueviolet; text-align: center;"  target="_blank">Ver copia de estatuto</a><br><br>
+                    <% } %>
+                    
+                    <label style="font-size: 20px;" for="constanciaAFIP">Inscripción de constancia en AFIP e Ingresos Brutos</label>
+                    <% if (!zonif.constanciaAFIP) { %>
+                        <input type="file" name="constanciaAFIP" required />
+                    <% } else { %>
+                        <br><a href="/<%= zonif.constanciaAFIP %>" style="font-size: 18px; text-decoration: none; background-color: #fff; padding: 15px 2px; border-radius: 5px; color: blueviolet; text-align: center;"  target="_blank">Ver constancia de AFIP</a><br><br>
+                    <% } %>
+                </div>
+
+                
+                <button class="guardar_zonif" type="submit">Registrar datos</button>
+            
+                <div class="siguiente">
+                    <button class="guardar back">Anterior</button>
+                    <button class="guardar next" >Siguiente</button>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h3>Atención las 24 horas</h3>
+                    <ul class="contact-list">
+                        <li>• Emergencias: 911</li>
+                        <li>• Bomberos: 100</li>
+                        <li>• Emergencias médicas: 107</li>
+                        <li>• Adicciones: 141</li>
+                        <li>• Violencia de género: 144</li>
+                        <li>• <a href="#" class="contact-link">Más teléfonos útiles</a></li>
+                    </ul>
+                </div>
+            
+                <div class="footer-section">
+                    <h3>Redes sociales</h3>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/?locale=es_LA"><i class="fa fa-facebook"></i></a>
+                        <a href="https://x.com/?lang=es"><i class="fa fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/"><i class="fa fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/"><i class="fa fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="divider">
+        
+            <div class="footer-bottom">
+                <img src="https://chivilcoy.gov.ar/wp-content/uploads/2023/02/logo-municipalidad-chivilcoy.png" alt="Logo Municipalidad de Chivilcoy" class="footer-logo">
+                <div class="footer-text">
+                    <p>Municipalidad de Chivilcoy | 25 de Mayo N° 35 | Provincia de Buenos Aires | Argentina</p>
+                    <p>Teléfonos: 0800-999-6864 / (02346) 430142 / 422422</p>
+                </div>
+            </div>
+        </footer>
+
+
+    <script type="text/javascript">
+        
+        const pasos = document.querySelectorAll('.paso');
+        const siguiente = document.querySelector('.next');
+        const atras = document.querySelector('.back');
+        const botonGuardar = document.querySelector('.guardar_zonif');
+        let numeroActual = <%= zonif.paso %>;
+    
+        siguiente.addEventListener('click',async (event) => {
+            event.preventDefault();
+    
+            
+            if (numeroActual < pasos.length - 1) {
+                //guardarDatos();
+                resultado = await verificarYGuardarPaso(numeroActual);
+                if (resultado === false) {
+                    return false;
+                }
+                numeroActual++;
+                mostrarYocultar(numeroActual);
+            }
+            
+            actualizarBotones();
+        });
+    
+        atras.addEventListener('click', (event) => {
+            event.preventDefault();
+            if (numeroActual > 0) {
+                numeroActual--;
+                mostrarYocultar(numeroActual);
+            }
+    
+            actualizarBotones();
+        });
+        
+       //validacion del primer paso "0"
+        async function verificarYGuardarPaso(numero) {
+            if (numero == 0) {
+                let habilitacion_renovacion = document.querySelector('input[name="habilitacion_renovacion"]:checked');
+                
+                if (habilitacion_renovacion == null) {
+                    habilitacion_renovacion = "";
+                } else {
+                    habilitacion_renovacion = habilitacion_renovacion.value;
+                }
+
+                const nombre_apellido_locador = document.querySelector('input[name="nombre_apellido_locador"]').value;
+                const dni_locador = document.querySelector('#dni').value;
+                const domicilio_locador = document.querySelector('#domicilio').value;
+                const telefono_locador = document.querySelector('#telefono').value;
+                const nombre_apellido_locatario = document.querySelector('#nombre_locatario').value;
+                const dni_locatario = document.querySelector('#dni_locatario').value;
+                const cuit_locatario = document.querySelector('#cuit').value;
+                const domicilio_locatario = document.querySelector('#domicilio_locatario').value;
+                const telefono_locatario = document.querySelector('#telefono_locatario').value;
+
+                if (nombre_apellido_locador == "") {
+                    alert ("Ingrese el nombre y el apellido del locador");
+                    return false;
+                }
+                
+                if (dni_locador == "") {
+                    alert ("Ingrese el DNI del locador");
+                    return false;
+                }
+                
+                if (domicilio_locador == "") {
+                    alert ("Ingrese el domicilio del locador");
+                    return false;
+                }
+                
+                if (telefono_locador == "") {
+                    alert ("Ingrese el teléfono del locador");
+                    return false;
+                }
+                
+                if (nombre_apellido_locatario == "") {
+                    alert ("Ingrese el nombre y el apellido del locatario");
+                    return false;
+                }
+                
+                if (dni_locatario == "") {
+                    alert ("Ingrese el DNI del locatario");
+                    return false;
+                }
+                
+                if (cuit_locatario== "") {
+                    alert ("Ingrese el CUIT del Locatario");
+                    return false;
+                }
+                
+                if (domicilio_locatario == "") {
+                    alert ("Ingrese el domicilio del locatario");
+                    return false;
+                }
+                
+                if (telefono_locatario == "0") {
+                    alert ("Ingrese el telefono del locatario");
+                    return false;
+                }
+
+
+
+                const resultado = await fetch('/zonificacion/paso/1', {
+                    "method": "POST",
+                    "headers": {
+                        "content-type": "application/json",
+                    },
+                    "body": JSON.stringify({
+                        id_zonificacion: <%= zonif.id || 0%>,
+                        habilitacion_renovacion: habilitacion_renovacion,
+                        nombre_apellido_locador: nombre_apellido_locador,
+                        dni_locador: dni_locador,
+                        domicilio_locador: domicilio_locador,
+                        telefono_locador: telefono_locador,
+                        nombre_apellido_locatario: nombre_apellido_locatario,
+                        dni_locatario: dni_locatario,
+                        cuit_locatario: cuit_locatario,
+                        domicilio_locatario: domicilio_locatario,
+                        telefono_locatario: telefono_locatario,
+                        
+                    })
+                });
+
+                const data = await resultado.json();
+                if(data.id_zonificacion){
+                location.href = "/zonificacion/"+data.id_zonificacion;
+                }
+
+            }else if (numero == 1) { //validacion del segundo paso "1"
+
+                const direccion_inmueble = document.querySelector('#direccion_inmueble').value;
+                const datos_catastrales = document.querySelector('#datos_catastrales').value;
+                const circ = document.querySelector('#circ').value;
+                const sec = document.querySelector('#sec').value;
+                const mzna = document.querySelector('#mzna').value;
+                const parcela = document.querySelector('#parcela').value;
+                const id_rubro = document.querySelector('#rubro').value;
+                const descripcion = document.querySelector('#descripcion').value;
+                
+
+                if (direccion_inmueble == "") {
+                    alert ("Ingrese la direccion del inmueble");
+                    return false;
+                }
+
+                if (datos_catastrales == "") {
+                    alert ("Ingrese los datos catastrales");
+                    return false;
+                }
+
+                if (circ == "") {
+                    alert ("Ingrese el circ");
+                    return false;
+                }
+
+                if (sec == "") {
+                    alert ("Ingrese el sec");
+                    return false;
+                }
+
+                if (mzna == "") {
+                    alert ("Ingrese el mzna");
+                    return false;
+                }
+
+                if (parcela == "") {
+                    alert ("Ingrese la parcela");
+                    return false;
+                }
+
+                if (id_rubro == "1" && descripcion == "") {
+                    alert ("Ingrese el rubro o en el caso de no encontrarlo Ingrese una Descripción del mismo que lo describa");
+                    return false;
+                }
+
+                const resultado = await fetch('/zonificacion/paso/2', {
+                    "method": "POST",
+                    "headers": {
+                        "content-type": "application/json",
+                    },
+                    "body": JSON.stringify({
+                        id_zonificacion: <%= zonif.id || 1%>,
+                        direccion_inmueble: direccion_inmueble,
+                        datos_catastrales: datos_catastrales,
+                        circ: circ,
+                        sec: sec,
+                        mzna: mzna,
+                        parcela: parcela,
+                        id_rubro: id_rubro,
+                        descripcion: descripcion,
+                    })
+                });
+
+                const data = await resultado.json();
+                if(data.id_zonificacion){
+                location.href = "/zonificacion/"+data.id_zonificacion;
+                }
+
+            }
+        }
+        
+        function mostrarYocultar(numeroPaso) {
+            pasos.forEach((paso) => {
+                paso.classList.add('dn');
+            });
+            document.querySelector(`.paso[data-paso="${numeroPaso}"]`).classList.remove('dn');
+        }
+    
+        
+        function actualizarBotones() {
+            atras.style.display = (numeroActual > 0) ? 'inline' : 'none';
+            siguiente.style.display = (numeroActual < pasos.length - 1) ? 'inline' : 'none';
+            botonGuardar.style.display = (numeroActual === pasos.length - 1) ? 'inline' : 'none';
+        }
+    
+        
+        actualizarBotones();
+    
+        
+        const preguntaAyudaElements = document.querySelectorAll(".fa-question-circle");
+    
+        preguntaAyudaElements.forEach(function (preguntaAyuda) {
+            preguntaAyuda.addEventListener("click", function () {
+                const cartel = preguntaAyuda.closest('.contenedor').nextElementSibling;
+                cartel.classList.toggle("oculto");
+                console.log("click");
+            });
+        });
+    
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        const zonifData = {
+            copiaDNI: "<%= JSON.stringify(zonif.copiaDNI) %>".replace(/^"|"$/g, ''),
+            comprobantePropiedad: "<%= JSON.stringify(zonif.comprobantePropiedad) %>".replace(/^"|"$/g, ''),
+            copiaEstatuto: "<%= JSON.stringify(zonif.copiaEstatuto) %>".replace(/^"|"$/g, ''),
+            constanciaAFIP: "<%= JSON.stringify(zonif.constanciaAFIP) %>".replace(/^"|"$/g, '')
+        };
+    </script>
+    <script>
+    
+        document.querySelector('.guardar_zonif').addEventListener('click', async function(event) {
+            event.preventDefault();
+    
+            const copiaDNIInput = document.querySelector('input[name="copiaDNI"]');
+            const comprobantePropiedadInput = document.querySelector('input[name="comprobantePropiedad"]');
+            const copiaEstatutoInput = document.querySelector('input[name="copiaEstatuto"]');
+            const constanciaAFIPInput = document.querySelector('input[name="constanciaAFIP"]');
+    
+            const copiaDNI = copiaDNIInput ? copiaDNIInput.files[0] : null;
+            const comprobantePropiedad = comprobantePropiedadInput ? comprobantePropiedadInput.files[0] : null;
+            const copiaEstatuto = copiaEstatutoInput ? copiaEstatutoInput.files[0] : null;
+            const constanciaAFIP = constanciaAFIPInput ? constanciaAFIPInput.files[0] : null;
+    
+            const tiposPermitidos = ['image/jpg', 'image/png', 'image/jpeg', 'application/pdf'];
+    
+            // Validar si los archivos están vacíos o no permitidos
+            if (!zonifData.copiaDNI && !copiaDNI) {
+                alert("Ingrese la copia del DNI");
+                return false;
+            } else if (copiaDNI && !tiposPermitidos.includes(copiaDNI.type)) {
+                alert("El archivo de la copia del DNI debe ser JPG, PNG, JPEG o PDF");
+                if (copiaDNIInput) copiaDNIInput.value = '';
+                return false;
+            }
+    
+            if (!zonifData.comprobantePropiedad && !comprobantePropiedad) {
+                alert("Ingrese el comprobante de la propiedad");
+                return false;
+            } else if (comprobantePropiedad && !tiposPermitidos.includes(comprobantePropiedad.type)) {
+                alert("El archivo del comprobante de la propiedad debe ser JPG, PNG, JPEG o PDF");
+                if (comprobantePropiedadInput) comprobantePropiedadInput.value = '';
+                return false;
+            }
+    
+            if (!zonifData.copiaEstatuto && !copiaEstatuto) {
+                alert("Ingrese la copia del estatuto");
+                return false;
+            } else if (copiaEstatuto && !tiposPermitidos.includes(copiaEstatuto.type)) {
+                alert("El archivo de la copia del estatuto debe ser JPG, PNG, JPEG o PDF");
+                if (copiaEstatutoInput) copiaEstatutoInput.value = '';
+                return false;
+            }
+    
+            if (!zonifData.constanciaAFIP && !constanciaAFIP) {
+                alert("Ingrese la constancia de AFIP");
+                return false;
+            } else if (constanciaAFIP && !tiposPermitidos.includes(constanciaAFIP.type)) {
+                alert("El archivo de la constancia de AFIP debe ser JPG, PNG, JPEG o PDF");
+                if (constanciaAFIPInput) constanciaAFIPInput.value = '';
+                return false;
+            }
+    
+            const formData = new FormData();
+            formData.append('id_zonificacion', <%= zonif.id || 2 %>);
+            formData.append('copiaDNI', copiaDNI);
+            formData.append('comprobantePropiedad', comprobantePropiedad);
+            formData.append('copiaEstatuto', copiaEstatuto);
+            formData.append('constanciaAFIP', constanciaAFIP);
+    
+            const resultado = await fetch('/zonificacion/paso/3', {
+                method: "POST",
+                body: formData
+            });
+    
+            const data = await resultado.json();
+    
+            if (data.id_zonificacion) {
+                Swal.fire({
+                    title: 'Formulario completado',
+                    text: 'Espere su respuesta',
+                    icon: 'success',
+                    confirmButtonText: 'Aceptar'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = '/enviarSolicitud';
+                    }
+                });
+            }
+        });
+    </script>
+
+    
+    </body>
+
+</html>

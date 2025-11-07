@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../public/css/header-footer-cerrar.css">
+    <link rel="stylesheet" href="../public/css/rechazarSol.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <div class="contenedor">
+            <a href="https://chivilcoy.gov.ar/">
+                <img class="logo" src="https://chivilcoy.gov.ar/wp-content/uploads/2023/02/logo-municipalidad-chivilcoy.png" alt="">
+            </a>
+            
+            <div class="menu">
+                <a href="/">Nuestro Chivilcoy</a>
+                <a href="/">Equipo de Gobierno▾</a>
+                <a href="https://chivilcoy.gov.ar/hcd/">Concejo Deliberante</a>
+                <a href="https://chivilcoy.gov.ar/transparencia/">Transparencia</a>
+                <a href="/">Accesos▾</a>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <div class="mi_icono">
+            <a href='/documentos/<%= id %>' class="fa fa-long-arrow-left" aria-hidden="true"></a>
+        </div>
+        <div class="cerrarSesion"><a href="/logout">Cerrar Sesión</a></div>
+    </div>
+    <div class="cuerpo">
+        <form class="enviar">
+            <% if (tabla == 'zonificacion') { %>
+                <textarea class="texto" rows="4" placeholder="Ingrese el texto a enviar...">Fue rechazada su solicitud en la Primer Etapa dentro del/los campos '...' debido a '...'. Por favor vuelva a ingresarlos. Saludos.</textarea>
+            <% } else if (tabla == 'solicitudes') { %>
+                <textarea class="texto" rows="4" placeholder="Ingrese el texto a enviar...">Fue rechazada su solicitud en la Segunda Etapa dentro del/los campos '...' debido a '...'. Por favor vuelva a ingresarlos. Saludos.</textarea>
+                <% } else if (tabla == 'segunrubro') { %>
+                    <textarea class="texto" rows="4" placeholder="Ingrese el texto a enviar...">Fue rechazada su solicitud en la Tercer Etapa dentro del/los campos '...' debido a '...'. Por favor vuelva a ingresarlos. Saludos.</textarea>
+                    <% } %>
+            <button type="submit">Enviar Correo</button>
+        </form>
+    </div>
+    
+    <script>
+        document.querySelector('.enviar').addEventListener("submit", (e) => {
+            e.preventDefault();
+            const texto = document.querySelector('.texto').value;
+            
+            fetch('/enviarRechazo', {
+                method: 'POST',
+                headers: {
+                    "Content-Type": 'application/json'
+                },
+                body: JSON.stringify({
+                    texto
+                })
+            })
+            .then ( (response) => response.json())
+            .then ( (respuestaDatos) => {
+                if( respuestaDatos.ok ) {
+                    window.location.href = `/eliminarSolicitud/${respuestaDatos.id}`;
+                }
+            })
+        });
+    </script>
+</body>
+</html>

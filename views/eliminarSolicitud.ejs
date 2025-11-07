@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../public/css/header-footer-cerrar.css">
+    <link rel="stylesheet" href="../public/css/seleccionarRechazar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <div class="contenedor">
+            <a href="https://chivilcoy.gov.ar/">
+                <img class="logo" src="https://chivilcoy.gov.ar/wp-content/uploads/2023/02/logo-municipalidad-chivilcoy.png" alt="">
+            </a>
+            
+            <div class="menu">
+                <a href="/">Nuestro Chivilcoy</a>
+                <a href="/">Equipo de Gobierno▾</a>
+                <a href="https://chivilcoy.gov.ar/hcd/">Concejo Deliberante</a>
+                <a href="https://chivilcoy.gov.ar/transparencia/">Transparencia</a>
+                <a href="/">Accesos▾</a>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <div class="mi_icono">
+            <a href="/enviarRechazo?tabla=segunrubro&id=<%= user.id_solicitador %>" class="fa fa-long-arrow-left" aria-hidden="true"></a>
+        </div>
+        <div class="cerrarSesion"><a href="/logout">Cerrar Sesión</a></div>
+    </div>
+    <div class="cuerpo">
+        <table>
+            <% if (tabla == 'zonificacion') { %>
+                <thead>
+                    <tr>
+                        <th>Descripción</th>
+                        <th>Contenido</th>
+                        <th>Borrar</th>
+                        <th></th>
+                        <th>Descripción</th>
+                        <th>Contenido</th>
+                        <th>Borrar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Nombre Locador</td>
+                        <td><%= user.nombre_apellido_locador %></td>
+                        <td><button data-id="nombre_apellido_locador" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                        <td></td>
+                        <td>CIRC</td>
+                        <td><%= user.circ %></td>
+                        <td><button data-id="circ" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                    </tr>
+                    <tr>
+                        <td>DNI Locador</td>
+                        <td><%= user.dni_locador %></td>
+                        <td><button data-id="dni_locador" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                        <td></td>
+                        <td>SEC</td>
+                        <td><%= user.sec %></td>
+                        <td><button data-id="sec" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                    </tr>
+                    <tr>
+                        <td>Dir. Locador</td>
+                        <td><%= user.domicilio_locador %></td>
+                        <td><button data-id="domicilio_locador" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                        <td></td>
+                        <td>MZNA</td>
+                        <td><%= user.mzna %></td>
+                        <td><button data-id="mzna" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                    </tr>
+                    <tr>
+                        <td>Tel. Locador</td>
+                        <td><%= user.telefono_locador %></td>
+                        <td><button data-id="telefono_locador" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                        <td></td>
+                        <td>Parcela</td>
+                        <td><%= user.parcela %></td>
+                        <td><button data-id="parcela" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                    </tr>
+                    <tr>
+                        <td>Nombre Locatario</td>
+                        <td><%= user.nombre_apellido_locatario %></td>
+                        <td><button data-id="nombre_apellido_locatario" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                        <td></td>
+                        <td>Rubro</td>
+                        <td><%= user.nombre_rubro %></td>
+                        <td><button data-id="nombre_rubro" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                    </tr>
+                    <tr>
+                        <td>DNI Locatario</td>
+                        <td><%= user.dni_locatario %></td>
+                        <td><button data-id="dni_locatario" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                        <td></td>
+                        <td>Descripción</td>
+                        <td><%= user.descripcion %></td>
+                        <td><button data-id="descripcion" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                    </tr>
+                    <tr>
+                        <td>CUIT Locatario</td>
+                        <td><%= user.cuit_locatario %></td>
+                        <td><button data-id="cuit_locatario" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                        <td></td>
+                        <td>Copia DNI</td>
+                        <td>
+                            <a href="/<%- user.copiaDNI %>" target="_blank">Ver copia del DNI</a>
+                        </td>
+                        <td><button data-id="copiaDNI" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                    </tr>
+                    <tr>
+                        <td>Dir. Locatario</td>
+                        <td><%= user.domicilio_locatario %></td>
+                        <td><button data-id="domicilio_locatario" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                        <td></td>
+                        <td>Comprobante de Propiedad</td>
+                        <td>
+                            <a href="/<%- user.comprobantePropiedad %>" target="_blank">Ver comprobante de propiedad</a>
+                        </td>
+                        <td><button data-id="comprobantePropiedad" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                    </tr>
+                    <tr>
+                        <td>Tel. Locatario</td>
+                        <td><%= user.telefono_locatario %></td>
+                        <td><button data-id="telefono_locatario" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                        <td></td>
+                        <td>Copia de Estatuto</td>
+                        <td>
+                            <a href="/<%- user.copiaEstatuto %>" target="_blank">Ver copia de estatuto</a>
+                        </td>
+                        <td><button data-id="copiaEstatuto" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                    </tr>
+                    <tr>
+                        <td>Dir. Inmueble</td>
+                        <td><%= user.direccion_inmueble %></td>
+                        <td><button data-id="direccion_inmueble" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                        <td></td>
+                        <td>Constancia AFIP</td>
+                        <td>
+                            <a href="/<%- user.constanciaAFIP %>" target="_blank">Ver constancia de AFIP</a>
+                        </td>
+                        <td><button data-id="constanciaAFIP" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                    </tr>
+                    <tr>
+                        <td>Datos Catastr.</td>
+                        <td><%= user.datos_catastrales %></td>
+                        <td><button data-id="datos_catastrales" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                    </tr>
+                </tbody>
+            <% } else if (tabla == 'solicitudes') { %>
+                <thead>
+                    <tr>
+                        <th>Descripción</th>
+                        <th>Contenido</th>
+                        <th>Borrar</th>
+                        <th></th>
+                        <th>Descripción</th>
+                        <th>Contenido</th>
+                        <th>Borrar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Plano eléctrico</td>
+                        <td>
+                            <a href="/<%- user.plano_electrico %>" target="_blank"> Ver plano eléctrico </a>
+                        </td>
+                        <td><button data-id="plano_electrico" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                        <td></td>
+                        <td>Metros a Habilitar</td>
+                        <td><%- user.metros_a_habilitar %></td>
+                        <td><button data-id="metros_a_habilitar" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                    </tr>
+                    <tr>
+                        <td>Plano de Gas</td>
+                        <td>
+                            <a href="/<%- user.plano_de_gas %>" target="_blank"> Ver plano de gas </a>
+                        </td>
+                        <td><button data-id="plano_de_gas" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                        <td></td>
+                        <td>Matafuego</td>
+                        <td><%- user.matafuego %><button data-id="matafuego" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button>
+                            <%- user.matafuego_num %><button data-id="matafuego_num" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                        <td>borrar</td>
+                    </tr>
+                    <tr>
+                        <td>Plano Municipal</td>
+                        <td>
+                            <a href="/<%- user.planoMunicipal %>" target="_blank"> Ver plano municipal </a>
+                        </td>
+                        <td><button data-id="planoMunicipal" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                        <td></td>
+                        <td>Luz de Emergencia</td>
+                        <td><%- user.luz_de_emergencia %><button data-id="luz_de_emergencia" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button>
+                            <%- user.luz_de_emergencia_num %><button data-id="luz_de_emergencia_num" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                        <td>borrar</td>
+                    </tr>
+                    <tr>
+                        <td>Plano de Evacuacion</td>
+                        <td>
+                            <a href="/<%- user.plano_de_evacuacion %>" target="_blank"> Ver plano de evacuación </a>
+                        </td>
+                        <td><button data-id="plano_de_evacuacion" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                        <td></td>
+                        <td>Térmica y Disyuntor</td>
+                        <td><%- user.termica_y_disyuntor %><button data-id="termica_y_disyuntor" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button>
+                            <%- user.termica_y_disyuntor_num %><button data-id="termica_y_disyuntor_num" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                        <td>borrar</td>
+                    </tr>
+                    <tr>
+                        <td>Carga de Matafuego</td>
+                        <td>
+                            <a href="/<%- user.carga_de_matafuego %>" target="_blank"> Ver carga de matafuego </a>
+                        </td>
+                        <td><button data-id="carga_de_matafuego" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button></td>
+                    </tr>
+                </tbody>
+            <% } else if (tabla == 'segunrubro') { %>
+                <thead>
+                    <tr>
+                        <th>Descripción</th>
+                        <th>Contenido</th>
+                        <th>Borrar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Póliza</td>
+                        <td>
+                            <a href="/<%- user.poliza %>" target="_blank"> Ver póliza de seguro </a>
+                        </td>
+                        <td>
+                            <button data-id="poliza" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Asistencia Médica</td>
+                        <td>
+                            <a href="/<%- user.asistenciaMedica %>" target="_blank"> Ver asistencia médica </a>
+                        </td>
+                        <td>
+                            <button data-id="asistenciaMedica" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Documentación Técnica</td>
+                        <td>
+                            <a href="/<%- user.documentacionTecnica %>" target="_blank"> Ver documentación técnica </a>
+                        </td>
+                        <td>
+                            <button data-id="documentacionTecnica" onclick="rechazarSolicitud(this)"><i class="fa fa-trash-o" aria-hidden="true"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            <% } %>
+        </table>
+
+        <button class"finalizar" type="submit"><a href="/solicitudes">Finalizar</a></button>
+    </div>
+    <script>
+        function rechazarSolicitud(button) {
+            const campo = button.getAttribute('data-id');
+    
+            fetch('/cambiarContenido', {
+                method: 'POST',
+                headers: {
+                    "Content-Type": 'application/json'
+                },
+                body: JSON.stringify({ campo })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.ok) {
+                    window.location.reload();
+                }
+            });
+        }
+    </script>
+</body>
+</html>

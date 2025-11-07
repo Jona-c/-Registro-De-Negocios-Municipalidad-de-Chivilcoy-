@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../public/css/header-footer-cerrar.css">
+    <link rel="stylesheet" href="../public/css/usuarios.css">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <div class="contenedor">
+            <a href="https://chivilcoy.gov.ar/">
+                <img class="logo" src="https://chivilcoy.gov.ar/wp-content/uploads/2023/02/logo-municipalidad-chivilcoy.png" alt="">
+            </a>
+            
+            <div class="menu">
+                <a href="https://chivilcoy.gov.ar/">Inicio</a>
+                <a href="https://chivilcoy.gov.ar/chivilcoy/">Nuestro Chivilcoy</a>
+
+                <!--Equipo de Gobierno
+                Concejo Deliberante
+                Transparencia
+                Accesos-->
+                <a href="">Preguntas frecuentes</a>
+            </div>
+        </div>
+    </header>
+    <div class="cuerpo">
+        <div class="bloque">
+            <a href="https://chivilcoy.gov.ar/">
+                <img src="https://app.chivilcoy.gov.ar/imagenes/logo_muni.png" alt="Logo Municipalidad de Chivilcoy">
+            </a>
+            <form action="/validar" method="post">
+                <input placeholder="Nombre" type="text" name="nom" id="nom" required>
+                <input placeholder="Apellido" type="text" name="ape" id="ape" required>
+                <input placeholder="Email" type="email" name="mail" id="mail" required>
+                <input placeholder="Contraseña" type="password" name="pass" id="pass" required>
+                <input class="guardar" type="submit" value="Registrar">
+            </form>
+        </div>
+    </div>
+    <footer>
+        <img src="https://chivilcoy.gov.ar/wp-content/uploads/2023/02/logo-municipalidad-chivilcoy.png">
+        <p>Municipalidad de Chivilcoy | 25 de Mayo N° 35 | Provincia de Buenos Aires | Argentina</p>
+        <p>Teléfonos: 0800-999-6864 / (02346) 430142 / 422422</p>
+    </footer>
+</body>
+</html>

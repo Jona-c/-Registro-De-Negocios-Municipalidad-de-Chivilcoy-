@@ -1,0 +1,121 @@
+body{
+    background-image: url('../Imagenes/Admin.png');
+}
+
+/*---------------------------HEADER---------------------------*/
+
+/*---------------------------BODY---------------------------*/
+
+.bloque {
+    background-color: #fff6;
+    width: 80%;
+    margin: 20px auto 10px auto;
+    border-radius: 10px;
+    box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.5);
+    padding: 20px 0;
+    gap: 5px;
+    display: grid;
+}
+
+.bloque .solicitud {
+    display: flex;
+    /*justify-content: space-between;*/
+    padding: 1px 10px;
+    width: 80%;
+    background-color: #fff;
+    border-radius: 10px;
+    margin: 20px; 
+    margin: auto;
+}
+
+.bloque .solicitud .fa-eye:hover {
+    font-size: 23px;
+}
+
+.bloque .solicitud:hover {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    justify-content: space-between;
+    padding: 1px 10px;
+    width: 80%;
+    margin: auto;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.5);
+   
+}
+
+.bloque .solicitud p {
+    display: inline-block;
+}
+
+.solicitud{
+               /* Usa Flexbox para alinear elementos */
+    
+    align-items: center;             /* Centra verticalmente los elementos */
+}
+
+.nombre_of{
+    padding-right: 1%;
+    padding-left: 3%;
+    border-left: 1px solid black;
+    font-size: 21px;
+}
+
+.apellido{
+    align-items: center;
+    text-align: center;
+    padding-right: 3%;
+    justify-content: center;
+    border-right: 1px solid black;
+    font-size: 21px;
+    flex-direction: column;          /* Alinea nombre y apellido verticalmente */
+}
+
+.nombre {
+    text-align: center;
+    width: 98%;
+    
+}
+
+.bloque .a {
+    display: inline-block;
+    display: grid;
+    justify-content: end;
+    margin-top: -1%;
+    text-align: end;
+    text-decoration: none;
+    color: black;
+    
+}
+
+p{
+    font-size: 20px;
+    margin-bottom: 10px;
+    font-family: math;
+    color: #202020f5;
+    text-align: center;
+    /*margin-right: 15px;*/
+}
+
+.apellido{
+    display: flex;
+}
+
+.apellido p{
+    display: flex;
+    justify-content: left;
+    margin-left: 0px;
+}
+
+.email p{
+    /*display: flex;*/
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    font-family: Didot, Didot LT STD, Hoefler Text, Garamond, Calisto MT, Times New Roman, serif;
+    font-weight: lighter;
+    text-decoration: underline 1px;
+}

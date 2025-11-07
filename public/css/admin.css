@@ -1,0 +1,52 @@
+body{
+    margin: 0;
+    background-image: url('../Imagenes/Admin.png');
+    background-size: cover;
+    background-attachment: fixed;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+.cuerpo {
+    padding: 2% 0 5% 0;
+}
+
+.cuerpo a {
+    text-align: center;
+    display: block;
+}
+
+.cuerpo img {
+    width: 20%;
+    margin: 30px;
+}
+
+.cuerpo .bloque{
+    margin: auto;
+    background-color: #ffff;
+    width: 50%;
+    text-align: center;
+    border-radius: 30px;
+}
+
+.cuerpo .bloque .pie {
+    display: flex;
+    justify-content: center;
+    padding-top: 25px;
+    padding-bottom: 30px;
+    gap: 40px;
+}
+
+.cuerpo .bloque button {
+    margin: 30px 0;
+    padding: 15px 80px;
+    background-color: #28a745;
+    border: 1px solid #28a745;
+    border-radius: 15px;
+    font-size: 20px;
+    text-align: center;
+}
+
+.cuerpo .bloque button a {
+    text-decoration: none;
+    color: #fff;
+}
